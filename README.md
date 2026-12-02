@@ -65,12 +65,12 @@ How to read it:
 
 ## About this project
 
-I built this on my own time, ahead of applying to the Global Korea Scholarship (GKS-U) for Medicinal Biotechnology at Dong-A University. I emailed Professor Kim Seok-ho's lab with a question about their research, and his reply about what his lab currently focuses on is part of what shaped this project's direction. Two of his lab's papers are part of my reading: the anti-ErbB3 CAR-NK paper (Lee et al., 2025 — directly cited above, and he's the senior/corresponding author, which I confirmed through the journal's own listed contact info, matching the email he actually replied to me from) and a newer paper on nanobody-based CAR-NK cells against pancreatic cancer (Jung et al., 2025), which I read as background since it's outside this project's specific focus on breast cancer.
+I built this on my own time to map out how physical and chemical tumor barriers interact in solid-tumor immunotherapy, ahead of applying for undergraduate studies in Life Sciences and Artificial Intelligence. I emailed Professor Kim Seok-ho's lab with a question about their research, and his reply about what his lab currently focuses on is part of what shaped this project's direction. Two of his lab's papers are part of my reading: the anti-ErbB3 CAR-NK paper (Lee et al., 2025 — directly cited above, and he's the senior/corresponding author, which I confirmed through the journal's own listed contact info, matching the email he actually replied to me from) and a newer paper on nanobody-based CAR-NK cells against pancreatic cancer (Jung et al., 2025), which I read as background since it's outside this project's specific focus on breast cancer.
 
 ## What I'm doing next
 
 - Turning this into an actual longer literature review, with more primary sources — especially on NK cell infiltration and ECM-targeted treatments.
-- Reading into combination approaches that tackle TME suppression head-on, including some recent CAR-NK + CAR-macrophage work out of Dong-A.
+- Reading into how immune synapse stability, cell adhesion, and combination checkpoint/ECM strategies overcome solid-tumor suppression—and building stronger computational modeling skills alongside wet-lab training in cell culture and flow cytometry.
 - Adding the CAF feedback loop more clearly to the diagram and drawing in the HLA-E/PD-1 steps I simplified out.
 - Eventually, I want to actually learn lab techniques like cell culture and flow cytometry — reading papers can only take this so far.
 
