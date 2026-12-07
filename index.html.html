@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immunological Connectome: Cord Blood CAR-NK Cells in Solid Tumors (v2.0.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#0b1120',
+              900: '#0f172a',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .bio-grid {
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .node-group:hover .node-ring {
+      stroke-width: 2.5;
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+    .edge-path {
+      transition: stroke-opacity 0.35s ease, stroke-width 0.35s ease, stroke 0.35s ease;
+    }
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Animated bar fill */
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1120]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Metadata -->
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-100">
+              Immunological Connectome: Cord Blood CAR-NK Cells in Solid Tumors
+            </h1>
+            <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              v2.0.0
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+            <span>By <strong class="text-slate-200 font-medium">Prachi Shailesh Jha</strong></span>
+            <span class="hidden sm:inline text-slate-600">•</span>
+            <a href="https://github.com/itsprachi1201/Cord-Blood-CAR-NK-Solid-Tumors" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-slate-300 hover:text-cyan-300 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span>itsprachi1201/Cord-Blood-CAR-NK-Solid-Tumors</span>
+            </a>
+            <span class="hidden sm:inline text-slate-600">•</span>
+            <a href="https://doi.org/10.5281/zenodo.24758199" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center rounded overflow-hidden border border-slate-700 hover:border-cyan-500/60 transition-colors font-mono text-[11px]">
+              <span class="bg-slate-800 px-1.5 py-0.5 text-slate-300">DOI</span>
+              <span class="bg-cyan-600/25 px-1.5 py-0.5 text-cyan-300">10.5281/zenodo.24758199</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800 self-start lg:self-auto" role="tablist">
+          <button id="tab-btn-connectome" onclick="switchTab('connectome')" role="tab" aria-selected="true"
+                  class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm">
+            Interactive Connectome
+          </button>
+          <button id="tab-btn-tcga" onclick="switchTab('tcga')" role="tab" aria-selected="false"
+                  class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+            TCGA-BRCA Validation <span class="font-mono text-[11px] opacity-80">(n = 1,082)</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: INTERACTIVE CONNECTOME ==================== -->
+    <section id="tab-connectome" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT/CENTER: NETWORK GRAPH CANVAS -->
+        <div class="lg:col-span-8 bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <!-- Graph Top Bar / Legend -->
+          <div class="px-4 py-3 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-slate-900/90">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+              <span class="inline-flex items-center gap-1.5 text-amber-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]"></span>
+                Layer 3: Physical Stroma
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-rose-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+                Layer 2: Biochemical Suppression
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-cyan-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#06b6d4]"></span>
+                Layer 1: CAR-NK Effector
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-purple-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_8px_#a855f7]"></span>
+                Solid Tumor Target
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400 font-mono">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-4 h-0.5 bg-emerald-400 inline-block"></span> Activation
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-4 h-0.5 border-t-2 border-dashed border-rose-500 inline-block"></span> Inhibition
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Network -->
+          <div class="relative w-full bio-grid overflow-x-auto">
+            <svg id="connectome-svg" viewBox="0 0 920 560" class="w-full h-auto min-w-[640px] block select-none" aria-label="Interactive Immunological Connectome Network">
+              <defs>
+                <!-- Glow filters -->
+                <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glow-rose" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glow-purple" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+
+                <!-- Arrowheads -->
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                </marker>
+                <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4" />
+                </marker>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <!-- Blunt inhibition marker -->
+                <marker id="inhibit-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <line x1="7" y1="1" x2="7" y2="9" stroke="#f43f5e" stroke-width="2.5" />
+                </marker>
+                <marker id="inhibit-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <line x1="7" y1="1" x2="7" y2="9" stroke="#475569" stroke-width="2" />
+                </marker>
+              </defs>
+
+              <!-- Background click reset rect -->
+              <rect x="0" y="0" width="920" height="560" fill="transparent" onclick="selectNode(null)" />
+
+              <!-- Layer Architectural Bands -->
+              <g pointer-events="none">
+                <!-- Layer 3 Band -->
+                <rect x="20" y="22" width="195" height="516" rx="14" fill="#f59e0b" fill-opacity="0.04" stroke="#f59e0b" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <text x="117" y="45" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="600" letter-spacing="0.08em">LAYER 3: PHYSICAL STROMA</text>
+
+                <!-- Layer 2 Band -->
+                <rect x="240" y="22" width="190" height="516" rx="14" fill="#f43f5e" fill-opacity="0.04" stroke="#f43f5e" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <text x="335" y="45" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="600" letter-spacing="0.08em">LAYER 2: SUPPRESSION</text>
+
+                <!-- Layer 1 Band -->
+                <rect x="455" y="22" width="265" height="516" rx="14" fill="#06b6d4" fill-opacity="0.04" stroke="#06b6d4" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <text x="587" y="45" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="600" letter-spacing="0.08em">LAYER 1: CORD BLOOD CAR-NK</text>
+
+                <!-- Target Band -->
+                <rect x="745" y="22" width="155" height="516" rx="14" fill="#a855f7" fill-opacity="0.04" stroke="#a855f7" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                <text x="822" y="45" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="600" letter-spacing="0.08em">TARGET</text>
+              </g>
+
+              <!-- Dynamic Edges Layer -->
+              <g id="edges-layer"></g>
+
+              <!-- Animated Signal Particles Layer -->
+              <g id="particles-layer" pointer-events="none"></g>
+
+              <!-- Interactive Nodes Layer -->
+              <g id="nodes-layer"></g>
+            </svg>
+          </div>
+
+          <!-- Graph Footer Tip -->
+          <div class="px-4 py-2.5 border-t border-slate-800/80 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Tip: Click any node to inspect its biological role &amp; TCGA-BRCA context. Toggle interventions on the right to simulate barrier blockade.</span>
+            <span class="font-mono text-[11px] text-slate-500">10 Nodes • 12 Directed Edges</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: CONTROLS, GAUGE & NODE INSPECTOR -->
+        <aside class="lg:col-span-4 space-y-4">
+
+          <!-- Simulated Efficacy Gauge Card -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Simulated CAR-NK Cytotoxic Efficacy
+              </h2>
+              <span id="efficacy-value" class="font-mono text-xl font-bold text-rose-400">18%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
+              <div id="efficacy-bar" class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-rose-500 to-amber-500" style="width: 18%;"></div>
+            </div>
+            <p id="efficacy-readout" class="mt-3 text-xs leading-relaxed text-slate-300">
+              Baseline solid tumor microenvironment: dense ECM cross-linking reinforces TGF-β1 suppression while inhibitory checkpoints brake CAR-NK degranulation.
+            </p>
+          </div>
+
+          <!-- Therapeutic Interventions Card -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Therapeutic Interventions
+              </h2>
+              <button onclick="resetInterventions()" class="text-[11px] font-mono text-slate-400 hover:text-cyan-300 transition-colors">
+                Reset All
+              </button>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Toggle 1: IL-15 -->
+              <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition-colors">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-semibold text-slate-200">1. IL-15 Armoring</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">Boosts CAR-NK persistence &amp; GZMB/PRF1 output.</div>
+                </div>
+                <input type="checkbox" id="toggle-il15" onchange="updateSimulation()" class="sr-only peer" />
+                <div class="relative shrink-0 w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emerald-500 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+
+              <!-- Toggle 2: LOXL2 / ECM -->
+              <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-amber-500/40 cursor-pointer transition-colors">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-semibold text-slate-200">2. LOXL2 / ECM Remodeling Inhibitor</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">Weakens Layer 3 stroma &amp; TGFB1 reinforcement.</div>
+                </div>
+                <input type="checkbox" id="toggle-ecm" onchange="updateSimulation()" class="sr-only peer" />
+                <div class="relative shrink-0 w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-amber-500 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+
+              <!-- Toggle 3: TGF-beta1 Blockade -->
+              <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-rose-500/40 cursor-pointer transition-colors">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-semibold text-slate-200">3. TGF-β1 Blockade / DNR</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">Cuts TGF-β1 suppression of CAR-NK &amp; CD16.</div>
+                </div>
+                <input type="checkbox" id="toggle-tgfb" onchange="updateSimulation()" class="sr-only peer" />
+                <div class="relative shrink-0 w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-rose-500 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+
+              <!-- Toggle 4: Checkpoint Blockade -->
+              <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition-colors">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-semibold text-slate-200">4. NKG2A / PD-L1 Checkpoint Blockade</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">Relieves inhibitory receptor braking on CAR-NK.</div>
+                </div>
+                <input type="checkbox" id="toggle-checkpoint" onchange="updateSimulation()" class="sr-only peer" />
+                <div class="relative shrink-0 w-10 h-5 bg-slate-700 rounded-full peer peer-checked:bg-cyan-500 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Node Inspector Card -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Node Inspector
+              </h2>
+              <span id="inspector-layer-badge" class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                Select a Node
+              </span>
+            </div>
+            <div id="inspector-content" class="space-y-2 text-xs text-slate-300">
+              <p class="text-slate-400 leading-relaxed">
+                Click any node in the connectome graph to highlight its upstream/downstream edges and view its gene symbol, biological role, and TCGA-BRCA empirical context.
+              </p>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TCGA-BRCA VALIDATION ==================== -->
+    <section id="tab-tcga" class="hidden space-y-6">
+
+      <!-- Cohort KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Dataset Cohort</div>
+          <div class="text-lg font-bold text-slate-100 mt-1">TCGA-BRCA</div>
+          <div class="text-[11px] font-mono text-cyan-400 mt-0.5">PanCancer Atlas</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Profiled Samples</div>
+          <div class="text-lg font-bold font-mono text-slate-100 mt-1">n = 1,082</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Bulk RNA-seq mRNA z-scores</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Strongest Stromal Axis</div>
+          <div class="text-lg font-bold font-mono text-amber-400 mt-1">ρ = +0.587</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">COL1A1 vs TGFB1 (p = 4.21e-101)</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Positive Control</div>
+          <div class="text-lg font-bold font-mono text-emerald-400 mt-1">ρ = +0.886</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">GZMB vs PRF1 (p &lt; 1e-300)</div>
+        </div>
+      </div>
+
+      <!-- Animated Horizontal Bar Chart -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-base font-bold text-slate-100">
+              Empirical Spearman Rank Correlations (ρ) in Human Breast Tumors
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              mRNA expression z-scores relative to all samples (log RNA Seq V2 RSEM) downloaded via cBioPortal.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px]">
+            <span class="inline-flex items-center gap-1.5 text-amber-300">
+              <span class="w-2.5 h-2.5 rounded-sm bg-gradient-to-r from-amber-500 to-rose-500"></span> Stroma → TGFB1
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-400">
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-500"></span> Stroma → PD-L1
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-300">
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Positive Control
+            </span>
+          </div>
+        </div>
+
+        <div id="tcga-bars-container" class="space-y-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+        <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-200">Complete Spearman Correlation Summary Table</h3>
+          <span class="text-xs font-mono text-slate-400">n = 1,082</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/50 text-slate-400 font-medium">
+                <th class="py-3 px-4">Connectome Axis</th>
+                <th class="py-3 px-4">Gene Pair</th>
+                <th class="py-3 px-4 text-right">Spearman ρ</th>
+                <th class="py-3 px-4 text-right">p-value</th>
+                <th class="py-3 px-4">Empirical Interpretation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-slate-300">
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-3 px-4 font-medium text-amber-300">Layer 3 (ECM) → Layer 2 (TGF-β)</td>
+                <td class="py-3 px-4 font-mono text-slate-100">COL1A1 vs TGFB1</td>
+                <td class="py-3 px-4 text-right font-mono font-bold text-amber-300">+0.587</td>
+                <td class="py-3 px-4 text-right font-mono text-slate-400">4.21e-101</td>
+                <td class="py-3 px-4">Strong positive coupling</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-3 px-4 font-medium text-amber-300">Layer 3 (CAF) → Layer 2 (TGF-β)</td>
+                <td class="py-3 px-4 font-mono text-slate-100">FAP vs TGFB1</td>
+                <td class="py-3 px-4 text-right font-mono font-bold text-amber-300">+0.496</td>
+                <td class="py-3 px-4 text-right font-mono text-slate-400">3.73e-68</td>
+                <td class="py-3 px-4">Moderate-strong coupling</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-3 px-4 font-medium text-amber-300">Layer 3 (Cross-linking) → Layer 2 (TGF-β)</td>
+                <td class="py-3 px-4 font-mono text-slate-100">LOXL2 vs TGFB1</td>
+                <td class="py-3 px-4 text-right font-mono font-bold text-amber-300">+0.372</td>
+                <td class="py-3 px-4 text-right font-mono text-slate-400">8.43e-37</td>
+                <td class="py-3 px-4">Moderate positive coupling</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-3 px-4 font-medium text-slate-400">Layer 3 (CAF) → Layer 2 (PD-L1)</td>
+                <td class="py-3 px-4 font-mono text-slate-100">FAP vs CD274</td>
+                <td class="py-3 px-4 text-right font-mono font-semibold text-slate-300">+0.157</td>
+                <td class="py-3 px-4 text-right font-mono text-slate-400">2.07e-07</td>
+                <td class="py-3 px-4">Weak coupling</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-3 px-4 font-medium text-slate-400">Layer 3 (ECM) → Layer 2 (PD-L1)</td>
+                <td class="py-3 px-4 font-mono text-slate-100">LOXL2 vs CD274</td>
+                <td class="py-3 px-4 text-right font-mono font-semibold text-slate-400">+0.077</td>
+                <td class="py-3 px-4 text-right font-mono text-slate-400">1.10e-02</td>
+                <td class="py-3 px-4">Negligible linear coupling</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors bg-emerald-950/15">
+                <td class="py-3 px-4 font-medium text-emerald-300">Positive Control (NK Cytotoxicity)</td>
+                <td class="py-3 px-4 font-mono text-slate-100">GZMB vs PRF1</td>
+                <td class="py-3 px-4 text-right font-mono font-bold text-emerald-400">+0.886</td>
+                <td class="py-3 px-4 text-right font-mono text-slate-400">&lt; 1e-300</td>
+                <td class="py-3 px-4">Strong expected co-expression</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Two Insight Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-slate-900/80 border border-amber-500/25 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <h3 class="text-sm font-bold text-slate-100">Key Discovery: Two Distinct Suppression Axes</h3>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-300">
+            In real human breast tumors, physical ECM and CAF remodeling (<span class="font-mono text-amber-300">COL1A1</span>, <span class="font-mono text-amber-300">FAP</span>, <span class="font-mono text-amber-300">LOXL2</span>) strongly co-varies with <span class="font-mono text-rose-300">TGFB1</span> (ρ = +0.372 to +0.587), empirically supporting the Layer 3 → Layer 2 feedback loop. In contrast, <span class="font-mono text-rose-300">CD274</span> (PD-L1) shows only weak or negligible coupling with stromal markers (ρ = +0.077 to +0.157)—consistent with PD-L1 being driven primarily by adaptive IFN-γ immune infiltration ("hot" tumors) rather than fibrotic exclusion ("cold" tumors).
+          </p>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <h3 class="text-sm font-bold text-slate-100">Methodological Limitations</h3>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-300">
+            Bulk RNA-seq measures averaged transcript abundance across all cell types present in a tumor biopsy—including malignant cells, cancer-associated fibroblasts, and infiltrating immune cells—and captures statistical correlation rather than direct mechanistic causation. Future validation using <strong class="text-slate-100">single-cell RNA sequencing (scRNA-seq)</strong> and spatial transcriptomics is required to resolve cell-type-specific ligand–receptor signaling.
+          </p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-4 px-4 text-center text-xs text-slate-500">
+    Immunological Connectome v2.0.0 • Open-Source Independent Research by Prachi Shailesh Jha •
+    <a href="https://doi.org/10.5281/zenodo.24758199" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-300 transition-colors">
+      Zenodo DOI: 10.5281/zenodo.24758199
+    </a>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. NETWORK DATA MODEL (Nodes & Directed Edges)
+    // =========================================================================
+    const NODES = [
+      // Layer 3: Physical & Stromal Barrier
+      {
+        id: 'COL1A1',
+        label: 'COL1A1',
+        sublabel: 'Collagen ECM',
+        layer: 'Layer 3: Physical Stroma',
+        color: '#f59e0b',
+        glow: 'url(#glow-amber)',
+        x: 117, y: 145, r: 32,
+        role: 'Primary structural collagen forming a dense fibrotic barrier that physically blocks CAR-NK cell infiltration into solid tumors.',
+        tcga: 'Strongest stromal coupling with TGFB1 in TCGA-BRCA (Spearman ρ = +0.587, p = 4.21e-101).'
+      },
+      {
+        id: 'LOXL2',
+        label: 'LOXL2',
+        sublabel: 'ECM Cross-linking',
+        layer: 'Layer 3: Physical Stroma',
+        color: '#f59e0b',
+        glow: 'url(#glow-amber)',
+        x: 117, y: 290, r: 32,
+        role: 'Lysyl oxidase-like 2 enzyme that cross-links collagen fibers, increasing tumor matrix stiffness and mechanotransduction.',
+        tcga: 'Moderately coupled to TGFB1 (ρ = +0.372, p = 8.43e-37), but negligible linear coupling with PD-L1/CD274 (ρ = +0.077).'
+      },
+      {
+        id: 'FAP',
+        label: 'FAP+ CAFs',
+        sublabel: 'Fibroblasts (FAP)',
+        layer: 'Layer 3: Physical Stroma',
+        color: '#f59e0b',
+        glow: 'url(#glow-amber)',
+        x: 117, y: 435, r: 32,
+        role: 'Cancer-Associated Fibroblasts expressing Fibroblast Activation Protein (FAP); remodel stroma and secrete immunosuppressive factors.',
+        tcga: 'Moderate-strong coupling with TGFB1 (ρ = +0.496, p = 3.73e-68); weak coupling with CD274 (ρ = +0.157).'
+      },
+
+      // Layer 2: Biochemical Suppression
+      {
+        id: 'TGFB1',
+        label: 'TGF-β1',
+        sublabel: 'TGFB1 (Stroma Axis)',
+        layer: 'Layer 2: Biochemical Suppression',
+        color: '#f43f5e',
+        glow: 'url(#glow-rose)',
+        x: 335, y: 205, r: 35,
+        role: 'Master immunosuppressive cytokine enriched in fibrotic tumors; downregulates activating receptors (NKG2D, CD16) and impairs CAR-NK metabolism.',
+        tcga: 'Empirically validated as the primary stroma-coupled suppression axis across COL1A1, FAP, and LOXL2 (n = 1,082).'
+      },
+      {
+        id: 'CD274',
+        label: 'PD-L1',
+        sublabel: 'CD274 (IFN-γ Axis)',
+        layer: 'Layer 2: Biochemical Suppression',
+        color: '#f43f5e',
+        glow: 'url(#glow-rose)',
+        x: 335, y: 395, r: 34,
+        role: 'Immune checkpoint ligand upregulated by adaptive IFN-γ signaling in immune-infiltrated tumors; dampens effector cell killing.',
+        tcga: 'Weakly correlated with stromal remodeling genes (FAP ρ = +0.157; LOXL2 ρ = +0.077), separating it from the fibrotic TGF-β1 axis.'
+      },
+
+      // Layer 1: Cord Blood CAR-NK Cell
+      {
+        id: 'FCGR3A',
+        label: 'CD16',
+        sublabel: 'FCGR3A Receptor',
+        layer: 'Layer 1: CAR-NK Effector',
+        color: '#06b6d4',
+        glow: 'url(#glow-cyan)',
+        x: 545, y: 135, r: 30,
+        role: 'Activating Fc receptor mediating Antibody-Dependent Cellular Cytotoxicity (ADCC); frequently downregulated by TGF-β1 in solid tumors.',
+        tcga: 'Included in the 10-gene TCGA-BRCA connectome panel as a core NK activating marker.'
+      },
+      {
+        id: 'CARNK',
+        label: 'CAR-NK',
+        sublabel: 'Cord Blood Effector',
+        layer: 'Layer 1: CAR-NK Effector',
+        color: '#06b6d4',
+        glow: 'url(#glow-cyan)',
+        x: 545, y: 285, r: 38,
+        role: 'Off-the-shelf allogeneic cord blood-derived NK cell engineered with a Chimeric Antigen Receptor; requires IL-15 armoring for in vivo persistence.',
+        tcga: 'Central effector hub integrating activating signals (CAR, CD16) against Layer 2/3 suppression.'
+      },
+      {
+        id: 'KLRC1',
+        label: 'NKG2A',
+        sublabel: 'KLRC1 Checkpoint',
+        layer: 'Layer 1: CAR-NK Effector',
+        color: '#f43f5e',
+        glow: 'url(#glow-rose)',
+        x: 545, y: 440, r: 31,
+        role: 'Major inhibitory checkpoint receptor on NK cells that binds HLA-E on tumor cells, delivering a dominant "off" signal that halts degranulation.',
+        tcga: 'Targeted by checkpoint blockade strategies (e.g., monalizumab or genetic knockout) to unlock CAR-NK killing.'
+      },
+      {
+        id: 'CYTOTOX',
+        label: 'GZMB / PRF1',
+        sublabel: 'Cytotoxic Output',
+        layer: 'Layer 1: CAR-NK Effector',
+        color: '#10b981',
+        glow: 'url(#glow-cyan)',
+        x: 665, y: 285, r: 33,
+        role: 'Granzyme B and Perforin lytic granules released upon CAR-NK activation to puncture tumor membranes and trigger apoptosis.',
+        tcga: 'Positive control in TCGA-BRCA: GZMB and PRF1 show strong co-expression (Spearman ρ = +0.886, p < 1e-300).'
+      },
+
+      // Target: Solid Tumor
+      {
+        id: 'TUMOR',
+        label: 'Solid Tumor',
+        sublabel: 'Cell Lysis Target',
+        layer: 'Solid Tumor Target',
+        color: '#a855f7',
+        glow: 'url(#glow-purple)',
+        x: 822, y: 285, r: 38,
+        role: 'Refractory solid tumor mass (e.g., breast carcinoma) protected by physical ECM stiffness, TGF-β1, and checkpoint ligands.',
+        tcga: 'Modeled using 1,082 profiled Breast Invasive Carcinoma (TCGA-BRCA) patient samples.'
+      }
+    ];
+
+    const EDGES = [
+      // Layer 3 -> Layer 2 (Reinforcement)
+      { id: 'e1', source: 'COL1A1', target: 'TGFB1', type: 'activate', color: '#f59e0b', curve: -18, blockedBy: 'ecm', label: 'ρ = +0.587' },
+      { id: 'e2', source: 'LOXL2',  target: 'TGFB1', type: 'activate', color: '#f59e0b', curve: 12,  blockedBy: 'ecm', label: 'ρ = +0.372' },
+      { id: 'e3', source: 'FAP',    target: 'TGFB1', type: 'activate', color: '#f59e0b', curve: 26,  blockedBy: 'ecm', label: 'ρ = +0.496' },
+      { id: 'e4', source: 'FAP',    target: 'CD274', type: 'activate', color: '#94a3b8', curve: 10,  blockedBy: 'ecm', weak: true, label: 'ρ = +0.157' },
+      { id: 'e5', source: 'LOXL2',  target: 'COL1A1',type: 'activate', color: '#f59e0b', curve: -36, blockedBy: 'ecm' },
+
+      // Layer 2 -> Layer 1 (Inhibition)
+      { id: 'e6', source: 'TGFB1',  target: 'CARNK', type: 'inhibit',  color: '#f43f5e', curve: -10, blockedBy: 'tgfb' },
+      { id: 'e7', source: 'TGFB1',  target: 'FCGR3A',type: 'inhibit',  color: '#f43f5e', curve: -20, blockedBy: 'tgfb' },
+      { id: 'e8', source: 'CD274',  target: 'CARNK', type: 'inhibit',  color: '#f43f5e', curve: 15,  blockedBy: 'checkpoint' },
+
+      // Layer 1 Internal & Output
+      { id: 'e9',  source: 'KLRC1',  target: 'CARNK',   type: 'inhibit',  color: '#f43f5e', curve: -28, blockedBy: 'checkpoint' },
+      { id: 'e10', source: 'FCGR3A', target: 'CARNK',   type: 'activate', color: '#06b6d4', curve: 25,  boostedBy: 'il15' },
+      { id: 'e11', source: 'CARNK',  target: 'CYTOTOX', type: 'activate', color: '#10b981', curve: 0,   boostedBy: 'il15' },
+      { id: 'e12', source: 'CYTOTOX',target: 'TUMOR',   type: 'activate', color: '#10b981', curve: 0,   boostedBy: 'il15' }
+    ];
+
+    const TCGA_DATA = [
+      { pair: 'GZMB vs PRF1',    axis: 'Positive Control (NK Cytotoxicity)', rho: 0.886, p: '< 1e-300',  category: 'control', note: 'Strong expected co-expression' },
+      { pair: 'COL1A1 vs TGFB1', axis: 'Layer 3 (ECM) → Layer 2 (TGF-β)',    rho: 0.587, p: '4.21e-101', category: 'stroma',  note: 'Strong positive coupling' },
+      { pair: 'FAP vs TGFB1',    axis: 'Layer 3 (CAF) → Layer 2 (TGF-β)',    rho: 0.496, p: '3.73e-68',  category: 'stroma',  note: 'Moderate-strong coupling' },
+      { pair: 'LOXL2 vs TGFB1',  axis: 'Layer 3 (Cross-link) → Layer 2',     rho: 0.372, p: '8.43e-37',  category: 'stroma',  note: 'Moderate positive coupling' },
+      { pair: 'FAP vs CD274',    axis: 'Layer 3 (CAF) → Layer 2 (PD-L1)',    rho: 0.157, p: '2.07e-07',  category: 'pdl1',    note: 'Weak coupling' },
+      { pair: 'LOXL2 vs CD274',  axis: 'Layer 3 (ECM) → Layer 2 (PD-L1)',    rho: 0.077, p: '1.10e-02',  category: 'pdl1',    note: 'Negligible linear coupling' }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    let selectedNodeId = null;
+    const interventions = {
+      il15: false,
+      ecm: false,
+      tgfb: false,
+      checkpoint: false
+    };
+
+    const edgePathElements = {};
+    const particles = [];
+
+    // =========================================================================
+    // 3. BUILD SVG NETWORK
+    // =========================================================================
+    function getNode(id) {
+      return NODES.find(n => n.id === id);
+    }
+
+    function computeEdgePath(edge) {
+      const s = getNode(edge.source);
+      const t = getNode(edge.target);
+      const dx = t.x - s.x;
+      const dy = t.y - s.y;
+      const dist = Math.hypot(dx, dy) || 1;
+
+      // Offset start/end to node circumference
+      const sx = s.x + (dx / dist) * (s.r + 4);
+      const sy = s.y + (dy / dist) * (s.r + 4);
+      const tx = t.x - (dx / dist) * (t.r + 8);
+      const ty = t.y - (dy / dist) * (t.r + 8);
+
+      // Quadratic control point perpendicular to midpoint
+      const mx = (sx + tx) / 2;
+      const my = (sy + ty) / 2;
+      const nx = -dy / dist;
+      const ny = dx / dist;
+      const cx = mx + nx * (edge.curve || 0);
+      const cy = my + ny * (edge.curve || 0);
+
+      return `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+    }
+
+    function initConnectome() {
+      const edgesLayer = document.getElementById('edges-layer');
+      const particlesLayer = document.getElementById('particles-layer');
+      const nodesLayer = document.getElementById('nodes-layer');
+
+      // Render Edges
+      EDGES.forEach(edge => {
+        const d = computeEdgePath(edge);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('id', `path-${edge.id}`);
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', edge.color);
+        path.setAttribute('stroke-width', edge.weak ? '1.5' : '2.2');
+        path.setAttribute('stroke-opacity', edge.weak ? '0.45' : '0.75');
+        path.classList.add('edge-path');
+
+        if (edge.type === 'inhibit') {
+          path.setAttribute('stroke-dasharray', '6 4');
+          path.setAttribute('marker-end', 'url(#inhibit-rose)');
+        } else {
+          const marker = edge.color === '#f59e0b' ? 'url(#arrow-amber)'
+                       : edge.color === '#10b981' ? 'url(#arrow-emerald)'
+                       : edge.color === '#06b6d4' ? 'url(#arrow-cyan)'
+                       : 'url(#arrow-muted)';
+          path.setAttribute('marker-end', marker);
+        }
+
+        edgesLayer.appendChild(path);
+        edgePathElements[edge.id] = path;
+
+        // Create 2 animated signal particles per edge
+        for (let i = 0; i < 2; i++) {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', edge.weak ? '2.5' : '3.5');
+          circle.setAttribute('fill', edge.color);
+          particlesLayer.appendChild(circle);
+
+          particles.push({
+            edge,
+            el: circle,
+            progress: i * 0.5,
+            baseSpeed: edge.weak ? 0.0025 : 0.0045
+          });
+        }
+      });
+
+      // Render Nodes
+      NODES.forEach(node => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('id', `node-${node.id}`);
+        g.setAttribute('transform', `translate(${node.x}, ${node.y})`);
+        g.classList.add('node-group');
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectNode(node.id);
+        });
+
+        // Outer glowing ring
+        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ring.setAttribute('r', node.r);
+        ring.setAttribute('fill', '#0f172a');
+        ring.setAttribute('stroke', node.color);
+        ring.setAttribute('stroke-width', '2');
+        ring.setAttribute('filter', node.glow);
+        ring.classList.add('node-ring');
+        g.appendChild(ring);
+
+        // Inner subtle tint
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        inner.setAttribute('r', node.r - 4);
+        inner.setAttribute('fill', node.color);
+        inner.setAttribute('fill-opacity', '0.12');
+        g.appendChild(inner);
+
+        // Main label
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('y', '-2');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('fill', '#f8fafc');
+        text.setAttribute('font-size', node.label.length > 9 ? '10' : '11.5');
+        text.setAttribute('font-weight', '700');
+        text.setAttribute('font-family', 'JetBrains Mono, monospace');
+        text.textContent = node.label;
+        g.appendChild(text);
+
+        // Sublabel
+        const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        sub.setAttribute('y', '12');
+        sub.setAttribute('text-anchor', 'middle');
+        sub.setAttribute('fill', '#94a3b8');
+        sub.setAttribute('font-size', '8.5');
+        sub.setAttribute('font-weight', '500');
+        sub.textContent = node.sublabel;
+        g.appendChild(sub);
+
+        nodesLayer.appendChild(g);
+      });
+
+      updateSimulation();
+      requestAnimationFrame(animateParticles);
+    }
+
+    // =========================================================================
+    // 4. CONTINUOUS PARTICLE ANIMATION LOOP
+    // =========================================================================
+    function animateParticles() {
+      particles.forEach(p => {
+        const edge = p.edge;
+        const pathEl = edgePathElements[edge.id];
+        if (!pathEl) return;
+
+        const isBlocked = edge.blockedBy && interventions[edge.blockedBy];
+        const isBoosted = edge.boostedBy && interventions[edge.boostedBy];
+
+        // Dim or hide particles on blocked edges
+        if (isBlocked) {
+          p.el.setAttribute('opacity', '0.08');
+          p.progress = (p.progress + p.baseSpeed * 0.25) % 1;
+        } else {
+          // Highlight if node is selected
+          let opacity = edge.weak ? 0.5 : 0.95;
+          if (selectedNodeId && edge.source !== selectedNodeId && edge.target !== selectedNodeId) {
+            opacity = 0.12;
+          }
+          p.el.setAttribute('opacity', opacity);
+          const speedMult = isBoosted ? 1.85 : 1.0;
+          p.el.setAttribute('r', isBoosted ? '4.2' : (edge.weak ? '2.5' : '3.4'));
+          p.progress = (p.progress + p.baseSpeed * speedMult) % 1;
+        }
+
+        const totalLen = pathEl.getTotalLength();
+        const pt = pathEl.getPointAtLength(p.progress * totalLen);
+        p.el.setAttribute('cx', pt.x);
+        p.el.setAttribute('cy', pt.y);
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    // =========================================================================
+    // 5. INTERVENTION SIMULATION & EFFICACY GAUGE
+    // =========================================================================
+    function updateSimulation() {
+      interventions.il15 = document.getElementById('toggle-il15').checked;
+      interventions.ecm = document.getElementById('toggle-ecm').checked;
+      interventions.tgfb = document.getElementById('toggle-tgfb').checked;
+      interventions.checkpoint = document.getElementById('toggle-checkpoint').checked;
+
+      // Update Edge Visuals
+      EDGES.forEach(edge => {
+        const path = edgePathElements[edge.id];
+        if (!path) return;
+        const isBlocked = edge.blockedBy && interventions[edge.blockedBy];
+        const isBoosted = edge.boostedBy && interventions[edge.boostedBy];
+
+        let dimForSelection = selectedNodeId && edge.source !== selectedNodeId && edge.target !== selectedNodeId;
+
+        if (isBlocked) {
+          path.setAttribute('stroke', '#334155');
+          path.setAttribute('stroke-opacity', dimForSelection ? '0.1' : '0.28');
+          path.setAttribute('stroke-width', '1.4');
+          path.setAttribute('marker-end', edge.type === 'inhibit' ? 'url(#inhibit-muted)' : 'url(#arrow-muted)');
+        } else {
+          path.setAttribute('stroke', edge.color);
+          path.setAttribute('stroke-opacity', dimForSelection ? '0.12' : (isBoosted ? '1' : (edge.weak ? '0.45' : '0.78')));
+          path.setAttribute('stroke-width', isBoosted ? '3.4' : (edge.weak ? '1.5' : '2.2'));
+          if (edge.type === 'inhibit') {
+            path.setAttribute('marker-end', 'url(#inhibit-rose)');
+          } else {
+            const marker = edge.color === '#f59e0b' ? 'url(#arrow-amber)'
+                         : edge.color === '#10b981' ? 'url(#arrow-emerald)'
+                         : edge.color === '#06b6d4' ? 'url(#arrow-cyan)'
+                         : 'url(#arrow-muted)';
+            path.setAttribute('marker-end', marker);
+          }
+        }
+      });
+
+      // Calculate Simulated Efficacy (0-100%)
+      let efficacy = 18; // Baseline
+      if (interventions.il15) efficacy += 22;
+      if (interventions.ecm) efficacy += 18;
+      if (interventions.tgfb) efficacy += 20;
+      if (interventions.checkpoint) efficacy += 17;
+      // Synergy bonus when all 3 barriers + persistence are addressed
+      if (interventions.il15 && interventions.ecm && interventions.tgfb && interventions.checkpoint) {
+        efficacy = 95;
+      }
+
+      const valEl = document.getElementById('efficacy-value');
+      const barEl = document.getElementById('efficacy-bar');
+      const readoutEl = document.getElementById('efficacy-readout');
+
+      valEl.textContent = `${efficacy}%`;
+      barEl.style.width = `${efficacy}%`;
+
+      // Dynamic color & mechanistic readout
+      if (efficacy < 40) {
+        valEl.className = 'font-mono text-xl font-bold text-rose-400';
+        barEl.className = 'h-full rounded-full transition-all duration-500 bg-gradient-to-r from-rose-500 to-amber-500';
+      } else if (efficacy < 70) {
+        valEl.className = 'font-mono text-xl font-bold text-amber-400';
+        barEl.className = 'h-full rounded-full transition-all duration-500 bg-gradient-to-r from-amber-500 to-cyan-400';
+      } else {
+        valEl.className = 'font-mono text-xl font-bold text-emerald-400';
+        barEl.className = 'h-full rounded-full transition-all duration-500 bg-gradient-to-r from-cyan-400 to-emerald-400';
+      }
+
+      const activeList = [];
+      if (interventions.il15) activeList.push('IL-15 armoring');
+      if (interventions.ecm) activeList.push('ECM/LOXL2 inhibition');
+      if (interventions.tgfb) activeList.push('TGF-β1 blockade');
+      if (interventions.checkpoint) activeList.push('NKG2A/PD-L1 checkpoint blockade');
+
+      if (activeList.length === 0) {
+        readoutEl.textContent = 'Baseline solid tumor microenvironment: dense ECM cross-linking reinforces TGF-β1 suppression while inhibitory checkpoints brake CAR-NK degranulation.';
+      } else if (activeList.length === 4) {
+        readoutEl.textContent = 'Full 3-layer barrier clearance: stromal stiffness is softened, TGF-β1 and checkpoint braking are cut, and IL-15-armored CAR-NK cells drive sustained GZMB/PRF1 tumor lysis.';
+      } else {
+        readoutEl.textContent = `Active strategy (${activeList.join(' + ')}): partially restores CAR-NK effector signaling, though unblocked microenvironment barriers still limit peak solid-tumor lysis.`;
+      }
+    }
+
+    function resetInterventions() {
+      ['toggle-il15', 'toggle-ecm', 'toggle-tgfb', 'toggle-checkpoint'].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      updateSimulation();
+    }
+
+    // =========================================================================
+    // 6. NODE INSPECTOR
+    // =========================================================================
+    function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      const badge = document.getElementById('inspector-layer-badge');
+      const content = document.getElementById('inspector-content');
+
+      // Highlight/dim nodes
+      NODES.forEach(n => {
+        const g = document.getElementById(`node-${n.id}`);
+        if (!g) return;
+        if (!nodeId) {
+          g.style.opacity = '1';
+        } else {
+          const isConnected = n.id === nodeId || EDGES.some(e =>
+            (e.source === nodeId && e.target === n.id) || (e.target === nodeId && e.source === n.id)
+          );
+          g.style.opacity = isConnected ? '1' : '0.25';
+        }
+      });
+
+      updateSimulation();
+
+      if (!nodeId) {
+        badge.textContent = 'Select a Node';
+        badge.className = 'px-2 py-0.5 text-[10px] font-mono rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+        content.innerHTML = `<p class="text-slate-400 leading-relaxed">Click any node in the connectome graph to highlight its upstream/downstream edges and view its gene symbol, biological role, and TCGA-BRCA empirical context.</p>`;
+        return;
+      }
+
+      const node = getNode(nodeId);
+      badge.textContent = node.layer;
+      badge.style.color = node.color;
+      badge.style.borderColor = `${node.color}55`;
+      badge.style.backgroundColor = `${node.color}18`;
+
+      content.innerHTML = `
+        <div class="flex items-baseline justify-between border-b border-slate-800 pb-2">
+          <span class="font-mono text-sm font-bold text-slate-100">${node.label}</span>
+          <span class="text-[11px] text-slate-400">${node.sublabel}</span>
+        </div>
+        <div class="space-y-2 pt-1">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Biological Role</span>
+            <p class="text-xs text-slate-300 leading-relaxed mt-0.5">${node.role}</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+            <span class="text-[10px] uppercase tracking-wider text-cyan-400 font-semibold">TCGA-BRCA Context (n = 1,082)</span>
+            <p class="text-xs text-slate-300 leading-relaxed mt-0.5">${node.tcga}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TAB SWITCHING & TCGA BAR CHART
+    // =========================================================================
+    let tcgaRendered = false;
+
+    function switchTab(tab) {
+      const connSec = document.getElementById('tab-connectome');
+      const tcgaSec = document.getElementById('tab-tcga');
+      const btnConn = document.getElementById('tab-btn-connectome');
+      const btnTcga = document.getElementById('tab-btn-tcga');
+
+      if (tab === 'connectome') {
+        connSec.classList.remove('hidden');
+        tcgaSec.classList.add('hidden');
+        btnConn.className = 'px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm';
+        btnTcga.className = 'px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 border border-transparent';
+        btnConn.setAttribute('aria-selected', 'true');
+        btnTcga.setAttribute('aria-selected', 'false');
+      } else {
+        connSec.classList.add('hidden');
+        tcgaSec.classList.remove('hidden');
+        btnTcga.className = 'px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm';
+        btnConn.className = 'px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 border border-transparent';
+        btnTcga.setAttribute('aria-selected', 'true');
+        btnConn.setAttribute('aria-selected', 'false');
+        renderTcgaBars();
+      }
+    }
+
+    function renderTcgaBars() {
+      const container = document.getElementById('tcga-bars-container');
+      if (!tcgaRendered) {
+        container.innerHTML = TCGA_DATA.map((item, idx) => {
+          const barColor = item.category === 'control'
+            ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+            : item.category === 'stroma'
+            ? 'bg-gradient-to-r from-amber-500 to-rose-500'
+            : 'bg-slate-500';
+          const textColor = item.category === 'control'
+            ? 'text-emerald-400'
+            : item.category === 'stroma'
+            ? 'text-amber-300'
+            : 'text-slate-400';
+
+          return `
+            <div class="group space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-bold text-slate-100">${item.pair}</span>
+                  <span class="text-slate-400 hidden sm:inline">— ${item.axis}</span>
+                </div>
+                <div class="flex items-center gap-3 font-mono">
+                  <span class="text-[11px] text-slate-500">p = ${item.p}</span>
+                  <span class="font-bold ${textColor}">ρ = +${item.rho.toFixed(3)}</span>
+                </div>
+              </div>
+              <div class="w-full h-3.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                <div id="tcga-bar-${idx}" class="bar-fill h-full rounded-full ${barColor}" style="width: 0%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        tcgaRendered = true;
+      }
+
+      // Trigger smooth width animation
+      setTimeout(() => {
+        TCGA_DATA.forEach((item, idx) => {
+          const el = document.getElementById(`tcga-bar-${idx}`);
+          if (el) el.style.width = `${Math.round(item.rho * 100)}%`;
+        });
+      }, 60);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initConnectome);
+  </script>
+</body>
+</html>
