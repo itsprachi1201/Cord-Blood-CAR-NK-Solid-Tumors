@@ -52,6 +52,7 @@ To test how these literature-derived pathways behave in real human breast tumors
 ---
 
 ## How to Read the Diagrams & Interactive Simulator
+![Cord Blood CAR-NK vs Tumor Microenvironment](immune_connectome.png)
 * **Interactive Web App (`index.html` / GitHub Pages):** Click any of the **10 nodes** across the 4 network layers to inspect its biological role and TCGA-BRCA context, or toggle the **4 therapeutic interventions** (`IL-15 Armoring`, `LOXL2/ECM Remodeling Inhibitor`, `TGF-β1 Blockade`, and `NKG2A/PD-L1 Checkpoint Blockade`) to see how combined barrier relief shifts simulated cytotoxic efficacy.
 * **Static Network Diagram (`immune_connectome.py`):**
   * **Inside the NK cell:** Amber ring = under-expressed in cord blood NK vs. adult NK; red ring = over-expressed (`NKG2A`).
