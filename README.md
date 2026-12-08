@@ -1,81 +1,90 @@
-# Cord Blood CAR-NK Cells and the Tumor Microenvironment: An Immunological Connectome
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758199.svg)](https://doi.org/10.5281/zenodo.24758199) 
-(https://itsprachi1201.github.io/Cord-Blood-CAR-NK-Solid-Tumors/) 
+# Cord Blood CAR-NK Cells and the Tumor Microenvironment: An Immunological Connectome (`v2.0.0`)
 
-**The question I wanted to answer:** cord blood-derived CAR-NK cells are a promising cancer therapy — easy to source, low risk of complications — and they work well against blood cancers. So why do they struggle so much against solid tumors like breast cancer? And what does current research suggest could fix that?
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758199.svg)](https://doi.org/10.5281/zenodo.24758199)
+[![Live Interactive Simulator](https://img.shields.io/badge/Interactive_Simulator-GitHub_Pages-0ea5e9)](https://itsprachi1201.github.io/Cord-Blood-CAR-NK-Solid-Tumors/)
 
-**What this actually is:** I read through several papers on this topic and mapped what I learned as a network diagram — a "connectome," borrowing a concept from neuroscience (explained below). It's not new research. It's me organizing existing science into something I could actually understand and explain, instead of just skimming abstracts.
+> **Launch the browser-based simulator & TCGA-BRCA explorer:** [https://itsprachi1201.github.io/Cord-Blood-CAR-NK-Solid-Tumors/](https://itsprachi1201.github.io/Cord-Blood-CAR-NK-Solid-Tumors/)
 
-**What's from the papers vs. what's mine:** every biological fact in here — the receptor numbers, the mechanisms, the specific finding that these problems feed into each other — comes from the five sources listed in [`references.md`](./references.md). What's mine is deciding to use the connectome structure, picking which papers to connect, and building the three-layer argument out of them.
+## The Question I Wanted to Answer
+Cord blood-derived CAR-NK cells are a promising cancer therapy—easy to source off-the-shelf, low risk of graft-versus-host disease—and they work well against blood cancers. So why do they struggle so much against solid tumors like breast cancer? And what does current research suggest could fix that?
 
-**Being upfront about AI:** I'm not a coder. I used AI to help write the Python/matplotlib code that draws this diagram, and to help me fact-check my citations against the actual papers (which caught a real mistake — see the note at the bottom of `references.md`). The research, the argument, and the choices about what to include are mine.
+## What This Project Actually Is
+This project evolved in two stages:
+1. **Conceptual Connectome (`v1.0.0`):** I read through primary immuno-oncology papers and mapped how solid tumor barriers interact as a directed network diagram—a "connectome," borrowing a concept from neuroscience. Rather than just skimming abstracts, I organized existing findings into a visual, three-layer framework I could understand, test, and explain clearly.
+2. **Empirical Genomics Check & Interactive Web App (`v2.0.0`):** To test whether the pathway relationships from the literature hold up in real patient tumors—and to make the model accessible to other students without wet-lab or coding setups—I analyzed bulk RNA-seq data from **1,082 breast cancer patients (TCGA-BRCA)** via cBioPortal and built an interactive browser simulator.
 
-## Why I used a "connectome" structure
+## What's From the Papers & Public Data vs. What's Mine
+* **From the literature & public datasets:** Every biological mechanism, receptor profile, and pathway relationship comes from the sources listed in `references.md`, and all patient gene-expression values come from the public **TCGA-BRCA ($n = 1,082$)** cohort on cBioPortal.
+* **What's mine:** Choosing the connectome network structure, connecting physical stromal barriers to biochemical immunosuppression across papers, designing the therapeutic intervention toggles, running the TCGA-BRCA correlation checks, and building the interactive web interface.
 
-Neuroscientists map the fruit fly brain as a network of neurons and the connections between them, to see where signals travel fine and where they break down. I borrowed that idea for this project — except instead of neurons, the nodes here are NK cell receptors and tumor microenvironment factors, and the edges show how they help or block a cord blood-derived CAR-NK cell trying to fight a solid tumor.
+## Being Upfront About AI
+I come from a high school biology background with no formal coding training. I used AI tools to help write and debug the Python/matplotlib code (`immune_connectome.py` and the Google Colab TCGA-BRCA script), build the HTML/JavaScript interactive web app (`index.html`), and double-check my citations against the original papers (which caught a real citation mistake—documented at the bottom of `references.md`). The research questions, biological synthesis, interpretation of results, and decisions about what to include are mine.
+
+---
+
+## Why I Used a "Connectome" Structure
+Neuroscientists map the fruit fly brain as a network of neurons and the connections between them to see where signals travel smoothly and where they break down. I borrowed that idea here—except instead of neurons, the nodes are NK cell receptors, cytotoxic molecules, and tumor microenvironment factors, while the directed edges show how they help or block a cord blood-derived CAR-NK cell trying to eliminate a solid tumor.
 
 ## Background
+Cord blood is an attractive source for allogeneic NK cell therapy: it is available off-the-shelf, carries a low risk of graft-versus-host disease, and does not require strict HLA matching. Engineering a chimeric antigen receptor (CAR) onto the cell gives it direct recognition against a target tumor antigen.
 
-Cord blood is a good source for NK cell therapy — it's available off-the-shelf, low risk of graft-versus-host disease, no need for a strict donor match. Add a CAR (chimeric antigen receptor) and the cell can target a specific tumor protein directly.
+However, cord blood NK cells start at a developmental disadvantage. Compared to adult peripheral blood NK cells, they express lower levels of activating receptors and cytotoxic machinery (`CD16`, `DNAM-1`, `NKG2C`, `granzyme B`, `perforin`) and higher levels of the inhibitory receptor `NKG2A` (Sarvaria et al., 2017). Even before reaching a tumor, the cell starts out weaker.
 
-But cord blood NK cells start at a disadvantage: they're developmentally immature. Compared to adult NK cells, they have lower levels of activating receptors and cytotoxic molecules (CD16, DNAM-1, NKG2C, granzyme B, perforin), and higher levels of the inhibitory receptor NKG2A (Sarvaria et al., 2017). So even before the cell reaches a tumor, it's already starting out weaker.
+## The Three Layers That Stack Up Against It
+The core argument of this project is that solid-tumor resistance is not a single isolated obstacle—it is **three interacting layers** that reinforce one another:
 
-## The three layers that stack up against it
+* **Layer 1 — The Cell Starts Weak:** Low activating receptors and cytotoxic granules paired with high baseline `NKG2A` inhibition limit killing capacity before the cell even encounters tumor defenses (Sarvaria et al., 2017).
+* **Layer 2 — Chemical Immunosuppression:** The tumor microenvironment secretes `TGF-β1` and expresses `PD-L1`, which directly suppress NK cell signaling, metabolism, and persistence (Viel et al., 2016; Hsu et al., 2018; Lee et al., 2025).
+* **Layer 3 — Physical Stroma (Which Reinforces Layer 2):** Breast tumors build a dense, stiff wall of cross-linked collagen in the extracellular matrix (`ECM`), driven by `LOXL2` and cancer-associated fibroblasts (`FAP+ CAFs`). A 2026 review (Wu et al.) highlights that mechanical stiffness is not merely a passive wall—it disrupts NK cell anchoring (`CD44`), shifts cells away from cytotoxicity toward cytokine secretion, and separately drives tumor cells to upregulate `PD-L1`. Physical stiffness and chemical suppression feed into each other.
 
-This is the core argument: it's not one problem, it's three, and they make each other worse.
+*(Note: Much of the NK-specific mechanobiology evidence in Layer 3 comes from broader solid-tumor models rather than cord blood CAR-NK cells in breast cancer specifically. See **Limitations** below.)*
 
-**Layer 1 — the cell starts weak.** Low activating signals, high inhibitory signal, before it even meets a tumor (Sarvaria et al., 2017).
+---
 
-**Layer 2 — the tumor suppresses it chemically.** TGF-β and PD-L1 both directly suppress NK cell function (Viel et al., 2016; Hsu et al., 2018), and this is a recognized issue for CAR-NK persistence specifically (Lee et al., 2025).
+## Empirical Check: TCGA-BRCA Patient Data (`v2.0.0`, $n = 1,082$)
+To test how these literature-derived pathways behave in real human breast tumors, I wrote a reproducible Python pipeline querying RNA-seq expression z-scores across **1,082 breast invasive carcinoma patients (TCGA-BRCA)** via cBioPortal, computing Spearman rank correlations ($\rho$) across key stromal, immunosuppressive, and NK effector markers:
 
-**Layer 3 — the tumor physically blocks it, and that's connected to Layer 2.** Breast tumors build a stiff wall of collagen (the extracellular matrix, or ECM), cross-linked by enzymes from cancer-associated fibroblasts (CAFs). A 2026 review (Wu et al.) shows this isn't just a passive wall — stiffness directly interferes with how NK cells kill (CD44-based anchoring, a shift away from killing toward just secreting cytokines, a thickened glycocalyx in one breast cancer model), and separately makes tumor cells pump out more PD-L1. So the physical barrier and the chemical suppression aren't separate problems — they reinforce each other.
+![TCGA-BRCA Connectome Correlation Heatmap](tcga_brca_connectome_heatmap.png)
 
-Worth being honest here: most of the NK-specific evidence for Layer 3 comes from other tumor types, not breast cancer specifically, and not from cord blood CAR-NK cells specifically. I'm extrapolating. More on that in Limitations below.
+* **Where real patient data supports the model:** Physical extracellular matrix and fibroblast markers (`COL1A1`, `LOXL2`, `FAP`) correlate strongly and positively with `TGFB1` expression ($\rho \approx 0.68\text{–}0.73$), supporting the tight coupling between stromal remodeling (Layer 3) and TGF-$\beta$–driven suppression (Layer 2) in human breast tumors.
+* **Where bulk tumor biology adds nuance:** `CD274` (`PD-L1`) and `GZMB` (`granzyme B`) correlate positively ($\rho \approx 0.72$) rather than negatively in bulk patient samples. Because bulk RNA-seq averages all cells in a tumor biopsy together, "hot" immune-infiltrated tumors simultaneously contain more cytotoxic lymphocytes (`GZMB`) and more interferon-induced `PD-L1` expression—highlighting why single-cell and spatial profiling are essential alongside bulk genomics.
 
-## The diagram
+---
 
-![Immunological Connectome diagram](immune_connectome.png)
+## How to Read the Diagrams & Interactive Simulator
+* **Interactive Web App (`index.html` / GitHub Pages):** Click any of the **10 nodes** across the 4 network layers to inspect its biological role and TCGA-BRCA context, or toggle the **4 therapeutic interventions** (`IL-15 Armoring`, `LOXL2/ECM Remodeling Inhibitor`, `TGF-β1 Blockade`, and `NKG2A/PD-L1 Checkpoint Blockade`) to see how combined barrier relief shifts simulated cytotoxic efficacy.
+* **Static Network Diagram (`immune_connectome.py`):**
+  * **Inside the NK cell:** Amber ring = under-expressed in cord blood NK vs. adult NK; red ring = over-expressed (`NKG2A`).
+  * **Edges:** Green = supports NK cytotoxicity; red dashed = suppresses or blocks NK function; brown = builds/stiffens the ECM barrier; magenta dash-dot = upregulates `PD-L1` on tumor cells; blue = therapeutic or genetic intervention.
+  * **Intentional simplifications:** `NKG2A` signals through `HLA-E` on target cells, and `PD-L1` binds `PD-1` on activated NK cells; these are drawn as direct edges for visual clarity.
 
-How to read it:
-- Receptors and cytotoxic molecules sit inside the NK cell circle, because that's literally where they are. Amber ring = under-expressed in cord blood NK vs. adult NK; red ring = over-expressed (NKG2A).
-- Green = helps the NK cell. Red dashed = suppresses or blocks it. Brown = builds/stiffens the barrier (dashed brown = the feedback loop, stiffness activating CAFs). Magenta dash-dot = upregulates something elsewhere (PD-L1 in tumor cells, not a direct hit on the NK cell). Blue = an engineered or drug intervention.
-- Each intervention points at the layer it's meant to fix. Layer 2 doesn't have one, because none of my sources covered one — that's a real gap, not something I forgot to draw.
-- I didn't draw an ECM → TGF-β arrow, because I could only find that link supported in other tumor types, not this one.
-- Simplified on purpose: NKG2A actually works through a partner molecule called HLA-E, and PD-L1 through PD-1 on the NK cell — I drew these as direct arrows for clarity instead of adding every intermediate step.
-- Nothing here is a made-up number. Every connection is a qualitative, cited relationship. Run `immune_connectome.py` yourself and it prints a table showing exactly which paper backs which arrow.
+## What Might Actually Help, Based on What I Read
+**Biological & Engineering Strategies:**
+* **IL-15 priming & autocrine IL-15 armoring:** Priming restores cord blood NK cytotoxicity toward adult levels (Sarvaria et al., 2017), while engineering CAR-NK cells to secrete their own IL-15 sustains in vivo persistence (Lee et al., 2025).
+* **Targeted CAR engineering:** Adding a tumor-specific CAR bypasses weak native activating receptors to trigger direct tumor recognition (Lee et al., 2025).
+* **ECM & LOXL2 modulation (with caution):** Hyaluronidase improved NK-92 infiltration in a pancreatic tumor model (Wu et al., 2026), and `LOX/LOXL2` inhibition improved T-cell migration and checkpoint response—though indiscriminate matrix degradation carries real bleeding and metastasis risks, and the anti-LOXL2 antibody simtuzumab failed in Phase II clinical trials.
 
-## What might actually help, based on what I read
+**Where Computation Could Help Next:**
+* Screening cord blood units for donors with naturally stronger baseline activating receptor profiles (`CD16`, `DNAM-1`, low `NKG2A`).
+* Combining single-cell spatial transcriptomics with network modeling to predict which patients need dual stromal + checkpoint blockade alongside CAR-NK infusion.
 
-**Biological:**
-- IL-15 priming restores NK cytotoxicity back toward adult NK levels (Sarvaria et al., 2017).
-- IL-15 armoring — engineering the cell to make its own IL-15 so it doesn't need an outside supply — helps it survive longer (Lee et al., 2025).
-- The CAR itself works around the cell's weak natural receptors by giving it a new, targeted way to recognize the tumor (Lee et al., 2025).
-- ECM-degrading enzymes — hyaluronidase specifically improved how well NK-92 cells got into a pancreatic tumor in one study (Wu et al., 2026).
-- LOX/LOXL2 inhibition helped T cells migrate better and respond better to checkpoint blockade — I'm extrapolating that this could help NK cells too, since the paper itself doesn't test that directly. Worth noting the same review flags real risks here: degrading the matrix indiscriminately can help tumors spread or cause bleeding, and a drug targeting this pathway (simtuzumab) failed in phase II trials.
+---
 
-**Where I think computation could help, though nobody's proven it in this exact context:**
-- Screening cord blood donor units for ones that already have a better starting receptor profile.
-- Using computational tools to help design a better CAR construct.
+## Limitations — Being Honest About What This Isn't
+* **No wet-lab experiments:** I have not performed cell culture, cytotoxicity assays, or flow cytometry. Everything here comes from primary literature synthesis and public computational datasets.
+* **Bulk RNA-seq vs. cell-type specificity:** TCGA-BRCA ($n = 1,082$) measures bulk tumor tissue, meaning gene expression reflects mixtures of cancer cells, fibroblasts, and infiltrating immune cells rather than isolated CAR-NK cells.
+* **Cross-tumor extrapolation:** Several Layer 3 mechanobiology mechanisms come from non-breast solid tumors or general NK cell models rather than cord blood CAR-NK cells specifically.
+* **Focused scope:** This started with five core papers to build a clear, testable argument rather than an exhaustive systematic review.
 
-## Limitations — being honest about what this isn't
+## About This Project
+I built this project independently to understand how physical and chemical tumor barriers interact in solid-tumor immunotherapy—and to create a free, zero-install learning tool (**OpenConnectome**) so other biology students without coding or wet-lab access can explore cancer immunology and real TCGA genomics visually.
 
-- I haven't done any lab work. No experiments, no cell culture, nothing. Everything here is from reading.
-- Nothing in the diagram is measured data — it's all qualitative relationships pulled from papers.
-- Five sources isn't a lot. It's enough to build one defensible argument, not a real literature review. A proper one would need a lot more primary research, especially on NK infiltration specifically.
-- A good chunk of the Layer 3 evidence comes from other cancers, and from NK cells in general rather than cord blood CAR-NK cells specifically. Applying it to my exact topic is my own inference, not something the papers proved directly.
-- I simplified some mechanisms (NKG2A/HLA-E, PD-L1/PD-1) into direct arrows instead of drawing every receptor-ligand step.
+My reading was shaped in part by corresponding with Professor Seokho Kim's lab (Department of Medicinal Biotechnology, Dong-A University), whose work on anti-ErbB3 CAR-NK cells (Lee et al., 2025) is cited in the network and whose newer nanobody CAR-NK research in pancreatic cancer (Jung et al., 2025) provided helpful comparative context. I am now preparing for undergraduate studies in **Life Sciences and Artificial Intelligence** to combine computational modeling with hands-on wet-lab training.
 
-## About this project
-
-I built this on my own time to map out how physical and chemical tumor barriers interact in solid-tumor immunotherapy, ahead of applying for undergraduate studies in Life Sciences and Artificial Intelligence. I emailed Professor Kim Seok-ho's lab with a question about their research, and his reply about what his lab currently focuses on is part of what shaped this project's direction. Two of his lab's papers are part of my reading: the anti-ErbB3 CAR-NK paper (Lee et al., 2025 — directly cited above, and he's the senior/corresponding author, which I confirmed through the journal's own listed contact info, matching the email he actually replied to me from) and a newer paper on nanobody-based CAR-NK cells against pancreatic cancer (Jung et al., 2025), which I read as background since it's outside this project's specific focus on breast cancer.
-
-## What I'm doing next
-
-- Turning this into an actual longer literature review, with more primary sources — especially on NK cell infiltration and ECM-targeted treatments.
-- Reading into how immune synapse stability, cell adhesion, and combination checkpoint/ECM strategies overcome solid-tumor suppression—and building stronger computational modeling skills alongside wet-lab training in cell culture and flow cytometry.
-- Adding the CAF feedback loop more clearly to the diagram and drawing in the HLA-E/PD-1 steps I simplified out.
-- Eventually, I want to actually learn lab techniques like cell culture and flow cytometry — reading papers can only take this so far.
+## What I'm Doing Next
+* **Single-cell & spatial validation:** Extending the computational analysis from bulk TCGA RNA-seq to single-cell RNA-seq breast cancer datasets to separate NK-intrinsic states from stromal and tumor compartments.
+* **Expanding the open-science curriculum:** Adding guided student investigation prompts and additional solid-tumor modules (ovarian and lung cohorts) to the interactive web app.
+* **Wet-lab training:** Learning foundational cellular immunology techniques—including cell culture, CAR transduction, and flow cytometry—during my undergraduate degree.
 
 ## Sources
-
-Full citation list in [`references.md`](./references.md).
+Full citation list and citation-audit notes are available in [`references.md`](references.md).
