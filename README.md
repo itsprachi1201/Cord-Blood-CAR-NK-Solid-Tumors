@@ -46,7 +46,7 @@ To test how these literature-derived pathways behave in real human breast tumors
 
 ![TCGA-BRCA Connectome Correlation Heatmap](tcga_brca_connectome_heatmap.png)
 
-* **Where real patient data supports the model:** Physical extracellular matrix and fibroblast markers (`COL1A1`, `LOXL2`, `FAP`) correlate strongly and positively with `TGFB1` expression ($\rho \approx 0.68\text{–}0.73$), supporting the tight coupling between stromal remodeling (Layer 3) and TGF-$\beta$–driven suppression (Layer 2) in human breast tumors.
+* **Where real patient data supports the model:** Physical extracellular matrix and fibroblast markers (`COL1A1`, `LOXL2`, `FAP`) correlate strongly and positively with `TGFB1` expression ($\rho \approx 0.68\text{–}0.73$), supporting the tight coupling between stromal remodeling (Layer 3) and TGF-beta–driven suppression (Layer 2) in human breast tumors.
 * **Where bulk tumor biology adds nuance:** `CD274` (`PD-L1`) and `GZMB` (`granzyme B`) correlate positively ($\rho \approx 0.72$) rather than negatively in bulk patient samples. Because bulk RNA-seq averages all cells in a tumor biopsy together, "hot" immune-infiltrated tumors simultaneously contain more cytotoxic lymphocytes (`GZMB`) and more interferon-induced `PD-L1` expression—highlighting why single-cell and spatial profiling are essential alongside bulk genomics.
 
 ---
