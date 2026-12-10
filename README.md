@@ -1,4 +1,4 @@
-# Cord Blood CAR-NK Cells and the Tumor Microenvironment: An Immunological Connectome (`v2.0.0`)
+# Cord Blood CAR-NK Cells and the Tumor Microenvironment: An Immunological Connectome (`v3.0.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758199.svg)](https://doi.org/10.5281/zenodo.24758199)
 [![Live Interactive Simulator](https://img.shields.io/badge/Interactive_Simulator-GitHub_Pages-0ea5e9)](https://itsprachi1201.github.io/Cord-Blood-CAR-NK-Solid-Tumors/)
@@ -12,6 +12,7 @@ Cord blood-derived CAR-NK cells are a promising cancer therapy—easy to source 
 This project evolved in two stages:
 1. **Conceptual Connectome (`v1.0.0`):** I read through primary immuno-oncology papers and mapped how solid tumor barriers interact as a directed network diagram—a "connectome," borrowing a concept from neuroscience. Rather than just skimming abstracts, I organized existing findings into a visual, three-layer framework I could understand, test, and explain clearly.
 2. **Empirical Genomics Check & Interactive Web App (`v2.0.0`):** To test whether the pathway relationships from the literature hold up in real patient tumors—and to make the model accessible to other students without wet-lab or coding setups—I analyzed bulk RNA-seq data from **1,082 breast cancer patients (TCGA-BRCA)** via cBioPortal and built an interactive browser simulator.
+3. **Animated Signal-Flow & Spatial TME Simulator (`v3.0.0`):** Upgraded the interactive web app with animated pathway signal pulses, a real-time 2D spatial collagen-vs.-CAR-NK infiltration simulation, and a 3-step guided walkthrough.
 
 ## What's From the Papers & Public Data vs. What's Mine
 * **From the literature & public datasets:** Every biological mechanism, receptor profile, and pathway relationship comes from the sources listed in `references.md`, and all patient gene-expression values come from the public **TCGA-BRCA ($n = 1,082$)** cohort on cBioPortal.
