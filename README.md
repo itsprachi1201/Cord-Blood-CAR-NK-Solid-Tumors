@@ -56,12 +56,12 @@ To test how these literature-derived pathways behave in real human breast tumors
 ### 2. Empirical TME Resistance Archetypes (`v4.0.0`, $n = 1,100$ Complete Profiles)
 Clustering all **1,100 complete 13-gene TCGA-BRCA bulk RNA-seq profiles** (`tcga_stratify_v4.py`) across stromal (`COL1A1`, `LOXL2`, `FAP`), chemokine-homing (`CXCL9`, `CXCL10`, `CCL5`), and checkpoint (`CD274`, `KLRC1`) axes reveals four distinct translational subgroups:
 
-| TME Resistance Archetype | Patients ($n$) | Share | Med `COL1A1` | Med `TGFB1` | Med `CXCL9` | Med `CD274` | Med `KLRC1` | Minimal Effective Regimen |
+| TME Resistance Archetype | Patients (*n*) | Share | Med `COL1A1` | Med `TGFB1` | Med `CXCL9` | Med `CD274` | Med `KLRC1` | Minimal Effective Regimen |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1. Stroma-Locked & TGF-β1 Coupled** | 146 | 13.3% | +1.28 | +0.70 | -0.28 | -0.20 | -0.25 | Autocrine IL-15 + `LOXL2`/ECM Inhibitor |
-| **2. Chemokine-Desert (Poor Homing)** | 520 | 47.3% | -0.38 | -0.44 | -0.46 | -0.43 | -0.36 | Autocrine IL-15 + `CXCR3` Homing Engineering |
-| **3. Hot / Checkpoint-Exhausted** | 138 | 12.5% | -0.54 | -0.15 | +1.42 | +1.11 | +0.86 | Autocrine IL-15 + `NKG2A`/`PD-L1` Blockade |
-| **4. Low-Barrier / Permissive TME** | 296 | 26.9% | -0.39 | -0.21 | -0.07 | -0.11 | -0.18 | Single-Agent IL-15–Armored CAR-NK |
+| **1) Stroma-Locked & TGF-β1 Coupled** | 146 | 13.3% | +1.28 | +0.70 | -0.28 | -0.20 | -0.25 | Autocrine IL-15 + `LOXL2`/ECM Inhibitor |
+| **2) Chemokine-Desert (Poor Homing)** | 520 | 47.3% | -0.38 | -0.44 | -0.46 | -0.43 | -0.36 | Autocrine IL-15 + `CXCR3` Homing Engineering |
+| **3) Hot / Checkpoint-Exhausted** | 138 | 12.5% | -0.54 | -0.15 | +1.42 | +1.11 | +0.86 | Autocrine IL-15 + `NKG2A`/`PD-L1` Blockade |
+| **4) Low-Barrier / Permissive TME** | 296 | 26.9% | -0.39 | -0.21 | -0.07 | -0.11 | -0.18 | Single-Agent IL-15–Armored CAR-NK |
 
 - **Translational takeaway:** Nearly half of breast tumors (**47.3%**, 520/1,100) are chemokine-desert rather than fibrotic, meaning CAR-NK cells fail primarily due to poor homing (`CXCL9` median $z = -0.46$) rather than collagen stiffness (`COL1A1` median $z = -0.38$). Conversely, only **13.3%** (146/1,100) exhibit dense `COL1A1`/`TGFB1` coupling—showing why patient stratification avoids exposing the remaining **86.7%** of patients to unnecessary ECM-degradation bleeding and metastasis risks.
 
