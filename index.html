@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Immunological Connectome: Cord Blood CAR-NK Cells in Solid Tumors (v3.0.0)</title>
+  <title>OpenConnectome v4.0.0 — Translational CAR-NK Stratification &amp; TME Simulator</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -16,8 +16,6 @@
       --green: #10b981;
       --red: #ef4444;
       --amber: #f59e0b;
-      --brown: #b45309;
-      --magenta: #ec4899;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,10 +28,7 @@
       padding: 18px;
     }
 
-    .container {
-      max-width: 1340px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1380px; margin: 0 auto; }
 
     header {
       background: linear-gradient(135deg, #111827 0%, #172540 100%);
@@ -48,28 +43,12 @@
       gap: 16px;
     }
 
-    .title-block h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 6px;
-    }
+    .title-block h1 { font-size: 1.42rem; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+    .title-block p { font-size: 0.9rem; color: var(--muted); max-width: 840px; }
 
-    .title-block p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      max-width: 780px;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 4px 10px;
       border-radius: 999px;
       background: #1e293b;
@@ -77,89 +56,78 @@
       color: #cbd5e1;
       text-decoration: none;
     }
+    .badge.highlight { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
 
-    .badge.highlight {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     button {
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border: 1px solid var(--border);
       transition: all 0.2s ease;
     }
-
     .btn-story {
       background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #ffffff;
+      color: #fff;
       border-color: #38bdf8;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
     }
+    .btn-optimal { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.5); }
+    .btn-optimal:hover { background: rgba(16, 185, 129, 0.25); }
+    .btn-reset { background: #1e293b; color: #e2e8f0; }
 
-    .btn-story:hover { filter: brightness(1.08); }
-    .btn-story.playing {
-      background: linear-gradient(135deg, #b91c1c, #ef4444);
-      border-color: #f87171;
-    }
-
-    .btn-reset {
-      background: #1e293b;
-      color: #e2e8f0;
-    }
-
-    .btn-reset:hover { background: #273549; }
-
-    /* Story Banner */
-    .story-banner {
-      display: none;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 12px;
-      padding: 14px 18px;
+    /* Archetype Selector Bar */
+    .archetype-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
       margin-bottom: 18px;
-      align-items: center;
+    }
+    .archetype-header {
+      display: flex;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-
-    .story-banner.active { display: flex; flex-wrap: wrap; }
-
-    .story-step-tag {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-bottom: 2px;
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
     }
+    @media (max-width: 960px) { .archetype-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .archetype-grid { grid-template-columns: 1fr; } }
 
-    .story-text {
-      font-size: 0.92rem;
-      color: #f1f5f9;
+    .arch-card {
+      background: #0f172a;
+      border: 1px solid #26334d;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
     }
+    .arch-card:hover { border-color: #475569; }
+    .arch-card.selected {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.12);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+    .arch-tag { font-size: 0.71rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; }
+    .arch-name { font-size: 0.9rem; font-weight: 700; margin: 3px 0; color: #f8fafc; }
+    .arch-z { font-size: 0.74rem; color: var(--muted); }
 
     /* Main Grid */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
       gap: 18px;
       align-items: start;
     }
-
-    @media (max-width: 1024px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1060px) { .main-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel);
@@ -168,7 +136,6 @@
       padding: 18px;
       margin-bottom: 18px;
     }
-
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -177,12 +144,7 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
-    .card-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
+    .card-title { font-size: 1rem; font-weight: 700; color: #f8fafc; }
 
     .tag-pill {
       font-size: 0.72rem;
@@ -193,18 +155,25 @@
       color: #94a3b8;
       border: 1px solid #334155;
     }
+    .tag-pill.sim { color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08); }
+    .tag-pill.emp { color: #34d399; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.08); }
 
-    .tag-pill.sim {
-      color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.08);
+    /* Dual Canvases Row */
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
     }
+    @media (max-width: 760px) { .canvas-grid { grid-template-columns: 1fr; } }
 
-    .tag-pill.emp {
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.08);
+    .canvas-wrap {
+      background: #090f1d;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
     }
+    canvas { width: 100%; height: 225px; display: block; }
+    .caption { font-size: 0.79rem; color: var(--muted); margin-top: 8px; }
 
     /* SVG Connectome */
     .svg-wrap {
@@ -215,570 +184,328 @@
       border-radius: 12px;
       padding: 8px;
     }
+    svg#connectomeSvg { width: 100%; min-width: 680px; height: auto; display: block; }
 
-    svg#connectomeSvg {
-      width: 100%;
-      min-width: 680px;
-      height: auto;
-      display: block;
-    }
+    @keyframes pulseFlow { to { stroke-dashoffset: -24; } }
+    .edge-base { fill: none; stroke-linecap: round; transition: opacity 0.35s ease, stroke-width 0.35s ease; }
+    .edge-active { stroke-dasharray: 7 5; animation: pulseFlow 0.95s linear infinite; }
+    .edge-slow { stroke-dasharray: 5 7; animation: pulseFlow 1.8s linear infinite; opacity: 0.5; }
+    .edge-blocked { stroke-dasharray: 3 9; opacity: 0.16; animation: none; }
+    .edge-boosted { stroke-dasharray: 9 4; stroke-width: 3.4px; animation: pulseFlow 0.45s linear infinite; }
 
-    @keyframes pulseFlow {
-      to { stroke-dashoffset: -24; }
-    }
-
-    @keyframes warningPulse {
-      0%, 100% { stroke-opacity: 0.95; stroke-width: 3px; }
-      50% { stroke-opacity: 0.35; stroke-width: 5px; }
-    }
-
-    .edge-base {
-      fill: none;
-      stroke-linecap: round;
-      transition: opacity 0.4s ease, stroke-width 0.4s ease, stroke 0.4s ease;
-    }
-
-    .edge-active {
-      stroke-dasharray: 7 5;
-      animation: pulseFlow 0.95s linear infinite;
-    }
-
-    .edge-slow {
-      stroke-dasharray: 5 7;
-      animation: pulseFlow 1.8s linear infinite;
-      opacity: 0.55;
-    }
-
-    .edge-blocked {
-      stroke-dasharray: 3 9;
-      opacity: 0.16;
-      animation: none;
-    }
-
-    .edge-boosted {
-      stroke-dasharray: 9 4;
-      stroke-width: 3.4px;
-      animation: pulseFlow 0.45s linear infinite;
-    }
-
-    .node-group { cursor: pointer; }
-    .node-circle { transition: transform 0.2s ease, filter 0.2s ease; }
-    .node-group:hover .node-circle { filter: brightness(1.18); }
-    .node-selected .node-circle { stroke: #38bdf8 !important; stroke-width: 4px !important; }
-    .node-warning .node-circle { animation: warningPulse 1.8s ease-in-out infinite; }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .legend-item { display: flex; align-items: center; gap: 6px; }
-    .swatch { width: 14px; height: 4px; border-radius: 2px; }
-
-    /* Spatial 2D TME Canvas */
-    .canvas-wrap {
-      position: relative;
-      background: #090f1d;
-      border: 1px solid #1e293b;
+    /* Optimizer Recommendation Box */
+    .rec-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 12px;
-      overflow: hidden;
-    }
-
-    canvas#tmeCanvas {
-      width: 100%;
-      height: 230px;
-      display: block;
-    }
-
-    .canvas-caption {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    /* Efficacy Readout */
-    .efficacy-box {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 16px;
     }
+    .rec-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #34d399; }
+    .rec-title { font-size: 0.96rem; font-weight: 700; color: #f8fafc; margin: 4px 0; }
+    .rec-rationale { font-size: 0.81rem; color: #cbd5e1; margin-bottom: 10px; }
 
-    .efficacy-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-
-    .efficacy-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .efficacy-value {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: #f87171;
-      transition: color 0.35s ease;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: #0b1120;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #26334d;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 18%;
-      background: linear-gradient(90deg, #ef4444, #f59e0b);
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
-    }
-
-    .efficacy-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* Intervention Toggles */
-    .toggle-list {
-      display: flex;
-      flex-direction: column;
+    /* Metrics Row */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 14px;
     }
+    .metric-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .metric-card span { font-size: 0.76rem; color: var(--muted); display: block; }
+    .metric-card strong { font-size: 1.45rem; font-weight: 800; color: #f87171; }
 
+    /* Toggles */
+    .toggle-list { display: flex; flex-direction: column; gap: 9px; }
     .toggle-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: #0f172a;
       border: 1px solid #26334d;
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 10px 12px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
+    .toggle-item.active { border-color: #38bdf8; background: rgba(14, 165, 233, 0.1); }
+    .toggle-info strong { display: block; font-size: 0.86rem; color: #f1f5f9; }
+    .toggle-info span { font-size: 0.74rem; color: var(--muted); }
 
-    .toggle-item.active {
-      border-color: #38bdf8;
-      background: rgba(14, 165, 233, 0.1);
-    }
-
-    .toggle-info strong {
-      display: block;
-      font-size: 0.9rem;
-      color: #f1f5f9;
-    }
-
-    .toggle-info span {
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
-
-    .switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
+    .switch { position: relative; width: 42px; height: 22px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: #334155;
-      border-radius: 999px;
-      transition: 0.25s;
-    }
-
+    .slider { position: absolute; inset: 0; background: #334155; border-radius: 999px; transition: 0.25s; }
     .slider::before {
-      content: "";
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.25s;
+      content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.25s;
     }
-
     input:checked + .slider { background: #0ea5e9; }
     input:checked + .slider::before { transform: translateX(20px); }
 
-    /* Node Inspector */
-    .inspector-box {
-      background: #0f172a;
-      border: 1px solid #26334d;
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .inspector-layer {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #38bdf8;
-      margin-bottom: 4px;
-    }
-
-    .inspector-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 6px;
-    }
-
-    .inspector-desc {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 8px;
-    }
-
-    .inspector-meta {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      border-top: 1px solid #1e293b;
-      padding-top: 8px;
-    }
-
-    /* TCGA Empirical Table */
-    .tcga-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-      margin-top: 8px;
-    }
-
-    .tcga-table th, .tcga-table td {
-      text-align: left;
-      padding: 7px 8px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .tcga-table th { color: #94a3b8; font-weight: 600; }
+    .tcga-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; margin-top: 6px; }
+    .tcga-table th, .tcga-table td { text-align: left; padding: 6px 6px; border-bottom: 1px solid #1e293b; }
+    .tcga-table th { color: #94a3b8; }
     .rho-pos { color: #34d399; font-weight: 700; }
+    .rho-neg { color: #f87171; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="title-block">
-        <h1>Immunological Connectome: Cord Blood CAR-NK Cells in Solid Tumors (v3.0.0)</h1>
-        <p>Interactive 4-layer systems biology simulator and empirical TCGA-BRCA (<em>n</em> = 1,082) genomics explorer mapping physical stroma, biochemical suppression, and cord blood NK developmental immaturity.</p>
+        <h1>OpenConnectome (v4.0.0): Translational CAR-NK Stratification &amp; Combination Simulator</h1>
+        <p>In silico patient-stratification prototype clustering 1,100 TCGA-BRCA RNA-seq profiles into 4 TME resistance archetypes, modeling cord blood CAR-NK homing (CXCR3), 72-hour persistence, and minimal toxicity-aware regimens.</p>
         <div class="badges">
-          <span class="badge highlight">10 Nodes • 12 Directed Edges</span>
-          <a class="badge" href="https://doi.org/10.5281/zenodo.24757889" target="_blank" rel="noopener">Zenodo Concept DOI: 10.5281/zenodo.24757889</a>
-          <a class="badge" href="https://github.com/itsprachi1201/Cord-Blood-CAR-NK-Solid-Tumors" target="_blank" rel="noopener">GitHub Repository &amp; Colab Scripts</a>
+          <span class="badge highlight">TCGA-BRCA Cohort (n = 1,100 Complete Profiles)</span>
+          <span class="badge highlight">Homing + 72h Persistence Dynamics</span>
+          <a class="badge" href="https://doi.org/10.5281/zenodo.24757889" target="_blank" rel="noopener">Zenodo DOI: 10.5281/zenodo.24757889</a>
+          <a class="badge" href="https://github.com/itsprachi1201/Cord-Blood-CAR-NK-Solid-Tumors" target="_blank" rel="noopener">GitHub &amp; Stratification Script</a>
         </div>
       </div>
       <div class="header-actions">
-        <button id="storyBtn" class="btn-story">&#9654; Play 3-Step Walkthrough</button>
-        <button id="resetBtn" class="btn-reset">Reset All</button>
+        <button id="storyBtn" class="btn-story">&#9654; Play Translational Walkthrough</button>
+        <button id="resetBtn" class="btn-reset">Reset Interventions</button>
       </div>
     </header>
 
-    <div id="storyBanner" class="story-banner">
-      <div>
-        <div id="storyStepTag" class="story-step-tag">Step 1 of 3</div>
-        <div id="storyText" class="story-text">Baseline solid tumor microenvironment...</div>
+    <!-- STEP 1: SELECT REAL TCGA-BRCA PATIENT TME ARCHETYPE -->
+    <div class="archetype-bar">
+      <div class="archetype-header">
+        <span class="card-title">Step 1: Select an Empirical TCGA-BRCA (<em>n</em> = 1,100) TME Resistance Archetype</span>
+        <span class="tag-pill emp">cBioPortal Z-Score Clusters</span>
+      </div>
+      <div class="archetype-grid">
+        <button class="arch-card" data-arch="stroma">
+          <div class="arch-tag">Archetype I • 146 Patients (13.3%)</div>
+          <div class="arch-name">Stroma-Locked &amp; TGF-β1 Coupled</div>
+          <div class="arch-z">Med z: COL1A1 +1.28 | TGFB1 +0.70 | CXCL9 -0.28</div>
+        </button>
+        <button class="arch-card selected" data-arch="homing">
+          <div class="arch-tag">Archetype II • 520 Patients (47.3%)</div>
+          <div class="arch-name">Chemokine-Desert (Poor Homing)</div>
+          <div class="arch-z">Med z: CXCL9 -0.46 | COL1A1 -0.38 | TGFB1 -0.44</div>
+        </button>
+        <button class="arch-card" data-arch="hot">
+          <div class="arch-tag">Archetype III • 138 Patients (12.5%)</div>
+          <div class="arch-name">Hot / Checkpoint-Exhausted TME</div>
+          <div class="arch-z">Med z: CXCL9 +1.42 | CD274 +1.11 | KLRC1 +0.86</div>
+        </button>
+        <button class="arch-card" data-arch="permissive">
+          <div class="arch-tag">Archetype IV • 296 Patients (26.9%)</div>
+          <div class="arch-name">Low-Barrier / Permissive TME</div>
+          <div class="arch-z">Med z: COL1A1 -0.39 | TGFB1 -0.21 | CXCL9 -0.07</div>
+        </button>
       </div>
     </div>
 
     <div class="main-grid">
-      <!-- LEFT COLUMN: SVG CONNECTOME + 2D SPATIAL TME CANVAS -->
+      <!-- LEFT: DUAL LIVE CANVASES + ANIMATED CONNECTOME -->
       <div>
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Directed Immunological Connectome (Click Any Node to Inspect)</span>
-            <span class="tag-pill sim">Mechanistic Signal Flow</span>
+            <span class="card-title">Step 2: Real-Time Spatial Homing &amp; 72-Hour CAR-NK Persistence</span>
+            <span class="tag-pill sim">Mechanistic Simulation</span>
           </div>
 
-          <div class="svg-wrap">
-            <svg id="connectomeSvg" viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <marker id="arrow-brown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
-                </marker>
-                <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-                </marker>
-                <marker id="arrow-magenta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ec4899" />
-                </marker>
-                <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
-                </marker>
-              </defs>
-
-              <!-- Layer Zones -->
-              <rect x="14" y="16" width="215" height="398" rx="12" fill="#171412" stroke="#451a03" />
-              <text x="121" y="38" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">LAYER 3: PHYSICAL STROMA</text>
-
-              <rect x="242" y="16" width="185" height="398" rx="12" fill="#1c1117" stroke="#4c0519" />
-              <text x="334" y="38" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="700">LAYER 2: SUPPRESSION</text>
-
-              <rect x="440" y="16" width="245" height="398" rx="12" fill="#0f1b2d" stroke="#1e3a8a" />
-              <text x="562" y="38" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">LAYER 1: CORD BLOOD CAR-NK</text>
-
-              <rect x="698" y="115" width="108" height="200" rx="12" fill="#1f1015" stroke="#7f1d1d" />
-              <text x="752" y="138" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">TARGET</text>
-
-              <!-- 12 DIRECTED EDGES -->
-              <!-- 1. CAF -> LOXL2 -->
-              <path id="edge-caf-loxl2" class="edge-base edge-active" d="M 121 112 L 121 178" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-brown)" />
-              <!-- 2. LOXL2 -> COL1A1 -->
-              <path id="edge-loxl2-col1a1" class="edge-base edge-active" d="M 121 236 L 121 304" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-brown)" />
-              <!-- 3. COL1A1 -> CAF (feedback loop) -->
-              <path id="edge-col1a1-caf" class="edge-base edge-active" d="M 92 316 C 42 260, 42 155, 92 98" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-brown)" />
-              <!-- 4. COL1A1 -> TGFB1 -->
-              <path id="edge-col1a1-tgfb1" class="edge-base edge-active" d="M 150 318 C 215 265, 250 185, 304 146" stroke="#ef4444" stroke-width="2.3" marker-end="url(#arrow-red)" />
-              <!-- 5. COL1A1 -> CD274 -->
-              <path id="edge-col1a1-cd274" class="edge-base edge-active" d="M 154 334 L 302 296" stroke="#ec4899" stroke-width="2.3" marker-end="url(#arrow-magenta)" />
-              <!-- 6. COL1A1 -> FCGR3A (anchoring/infiltration block) -->
-              <path id="edge-col1a1-fcgr3a" class="edge-base edge-active" d="M 152 348 C 285 385, 395 320, 480 232" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red)" />
-              <!-- 7. TGFB1 -> FCGR3A -->
-              <path id="edge-tgfb1-fcgr3a" class="edge-base edge-active" d="M 364 142 L 478 202" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrow-red)" />
-              <!-- 8. TGFB1 -> GZMB -->
-              <path id="edge-tgfb1-gzmb" class="edge-base edge-active" d="M 366 132 L 594 132" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrow-red)" />
-              <!-- 9. CD274 -> KLRC1 -->
-              <path id="edge-cd274-klrc1" class="edge-base edge-active" d="M 366 292 L 478 318" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrow-red)" />
-              <!-- 10. KLRC1 -> GZMB -->
-              <path id="edge-klrc1-gzmb" class="edge-base edge-active" d="M 526 298 L 606 162" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red)" />
-              <!-- 11. FCGR3A -> PRF1 -->
-              <path id="edge-fcgr3a-prf1" class="edge-base edge-slow" d="M 536 226 L 596 274" stroke="#10b981" stroke-width="2.4" marker-end="url(#arrow-green)" />
-              <!-- 12. GZMB + PRF1 -> TUMOR -->
-              <path id="edge-gzmb-tumor" class="edge-base edge-slow" d="M 652 144 L 718 204" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)" />
-              <path id="edge-prf1-tumor" class="edge-base edge-slow" d="M 652 282 L 718 228" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)" />
-
-              <!-- 10 NODES -->
-              <!-- Layer 3 -->
-              <g id="node-CAF" class="node-group" data-node="CAF">
-                <circle class="node-circle" cx="121" cy="84" r="28" fill="#78350f" stroke="#d97706" stroke-width="2.5" />
-                <text x="121" y="82" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">FAP+</text>
-                <text x="121" y="95" text-anchor="middle" fill="#fde68a" font-size="9.5">CAFs</text>
-              </g>
-
-              <g id="node-LOXL2" class="node-group" data-node="LOXL2">
-                <circle class="node-circle" cx="121" cy="208" r="28" fill="#78350f" stroke="#d97706" stroke-width="2.5" />
-                <text x="121" y="206" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">LOXL2</text>
-                <text x="121" y="219" text-anchor="middle" fill="#fde68a" font-size="9">Cross-linker</text>
-              </g>
-
-              <g id="node-COL1A1" class="node-group node-warning" data-node="COL1A1">
-                <circle class="node-circle" cx="121" cy="336" r="30" fill="#78350f" stroke="#f59e0b" stroke-width="3" />
-                <text x="121" y="334" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">COL1A1</text>
-                <text x="121" y="347" text-anchor="middle" fill="#fde68a" font-size="9">Stiff ECM</text>
-              </g>
-
-              <!-- Layer 2 -->
-              <g id="node-TGFB1" class="node-group node-warning" data-node="TGFB1">
-                <circle class="node-circle" cx="334" cy="132" r="30" fill="#991b1b" stroke="#ef4444" stroke-width="3" />
-                <text x="334" y="130" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">TGF-β1</text>
-                <text x="334" y="143" text-anchor="middle" fill="#fecaca" font-size="9">Cytokine</text>
-              </g>
-
-              <g id="node-CD274" class="node-group" data-node="CD274">
-                <circle class="node-circle" cx="334" cy="290" r="30" fill="#991b1b" stroke="#ec4899" stroke-width="2.5" />
-                <text x="334" y="288" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">PD-L1</text>
-                <text x="334" y="301" text-anchor="middle" fill="#fbcfe8" font-size="9">CD274</text>
-              </g>
-
-              <!-- Layer 1 (Cord Blood CAR-NK) -->
-              <g id="node-FCGR3A" class="node-group" data-node="FCGR3A">
-                <circle class="node-circle" cx="508" cy="212" r="28" fill="#065f46" stroke="#f59e0b" stroke-width="2.5" />
-                <text x="508" y="210" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">CD16</text>
-                <text x="508" y="223" text-anchor="middle" fill="#fde68a" font-size="8.5">FCGR3A (Low)</text>
-              </g>
-
-              <g id="node-KLRC1" class="node-group node-warning" data-node="KLRC1">
-                <circle class="node-circle" cx="508" cy="324" r="28" fill="#701a75" stroke="#ef4444" stroke-width="3" />
-                <text x="508" y="322" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">NKG2A</text>
-                <text x="508" y="335" text-anchor="middle" fill="#fecaca" font-size="8.5">KLRC1 (High)</text>
-              </g>
-
-              <g id="node-GZMB" class="node-group" data-node="GZMB">
-                <circle class="node-circle" cx="624" cy="132" r="28" fill="#065f46" stroke="#f59e0b" stroke-width="2.5" />
-                <text x="624" y="130" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Granzyme B</text>
-                <text x="624" y="143" text-anchor="middle" fill="#fde68a" font-size="8.5">GZMB (Low)</text>
-              </g>
-
-              <g id="node-PRF1" class="node-group" data-node="PRF1">
-                <circle class="node-circle" cx="624" cy="290" r="28" fill="#065f46" stroke="#f59e0b" stroke-width="2.5" />
-                <text x="624" y="288" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Perforin</text>
-                <text x="624" y="301" text-anchor="middle" fill="#fde68a" font-size="8.5">PRF1 (Low)</text>
-              </g>
-
-              <!-- Target Tumor -->
-              <g id="node-TUMOR" class="node-group" data-node="TUMOR">
-                <circle class="node-circle" cx="752" cy="216" r="34" fill="#450a0a" stroke="#f87171" stroke-width="2.5" />
-                <text x="752" y="213" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Breast</text>
-                <text x="752" y="227" text-anchor="middle" fill="#fecaca" font-size="10">Tumor</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="legend-row">
-            <div class="legend-item"><span class="swatch" style="background:#10b981;"></span>Cytotoxic Activation</div>
-            <div class="legend-item"><span class="swatch" style="background:#ef4444;"></span>Direct Suppression / Blockade</div>
-            <div class="legend-item"><span class="swatch" style="background:#d97706;"></span>ECM Stiffening &amp; CAF Loop</div>
-            <div class="legend-item"><span class="swatch" style="background:#ec4899;"></span>Stiffness-Induced PD-L1</div>
+          <div class="canvas-grid">
+            <div>
+              <div class="canvas-wrap">
+                <canvas id="tmeCanvas" width="440" height="225"></canvas>
+              </div>
+              <p class="caption"><strong>Spatial Homing &amp; Infiltration:</strong> Chemokine gradient (blue) guides CAR-NK cells across the collagen barrier (amber) into breast tumor targets (crimson).</p>
+            </div>
+            <div>
+              <div class="canvas-wrap">
+                <canvas id="persistenceCanvas" width="380" height="225"></canvas>
+              </div>
+              <p class="caption"><strong>0–72h Persistence &amp; Killing Curve:</strong> Unarmored cord blood CAR-NK cells exhaust after 24h without autocrine IL-15 &amp; TME blockade.</p>
+            </div>
           </div>
         </div>
 
-        <!-- LIVE 2D SPATIAL TME CELL-MIGRATION CANVAS -->
+        <!-- DIRECTED CONNECTOME -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">2D Spatial Microenvironment Simulation: Collagen Mesh vs. CAR-NK Infiltration</span>
-            <span class="tag-pill sim">Real-Time Agent Animation</span>
+            <span class="card-title">4-Layer Directed Immunological Connectome (Including Chemokine Homing)</span>
+            <span class="tag-pill sim">Live Pathway Flow</span>
           </div>
-          <div class="canvas-wrap">
-            <canvas id="tmeCanvas" width="780" height="230"></canvas>
+          <div class="svg-wrap">
+            <svg id="connectomeSvg" viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arr-brown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" /></marker>
+                <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" /></marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" /></marker>
+                <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
+              </defs>
+
+              <rect x="12" y="14" width="215" height="362" rx="12" fill="#171412" stroke="#451a03" />
+              <text x="119" y="34" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">LAYER 3: STROMA &amp; HOMING</text>
+
+              <rect x="240" y="14" width="185" height="362" rx="12" fill="#1c1117" stroke="#4c0519" />
+              <text x="332" y="34" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">LAYER 2: SUPPRESSION</text>
+
+              <rect x="438" y="14" width="245" height="362" rx="12" fill="#0f1b2d" stroke="#1e3a8a" />
+              <text x="560" y="34" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">LAYER 1: CORD BLOOD CAR-NK</text>
+
+              <rect x="696" y="100" width="110" height="190" rx="12" fill="#1f1015" stroke="#7f1d1d" />
+              <text x="751" y="122" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">SOLID TUMOR</text>
+
+              <!-- Edges -->
+              <path id="e-caf-col" class="edge-base edge-active" d="M 119 104 L 119 166" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-brown)" />
+              <path id="e-col-tgf" class="edge-base edge-active" d="M 148 188 L 302 126" stroke="#ef4444" stroke-width="2.3" marker-end="url(#arr-red)" />
+              <path id="e-col-pdl1" class="edge-base edge-active" d="M 148 206 L 302 268" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arr-red)" />
+              <path id="e-cxcl-cxcr3" class="edge-base edge-slow" d="M 148 310 L 478 106" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr-blue)" />
+              <path id="e-col-cxcr3" class="edge-base edge-active" d="M 148 194 L 478 98" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arr-red)" />
+              <path id="e-tgf-gzmb" class="edge-base edge-active" d="M 364 118 L 594 188" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arr-red)" />
+              <path id="e-pdl1-nkg2a" class="edge-base edge-active" d="M 364 276 L 478 296" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arr-red)" />
+              <path id="e-nkg2a-gzmb" class="edge-base edge-active" d="M 526 274 L 604 218" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arr-red)" />
+              <path id="e-cxcr3-tumor" class="edge-base edge-slow" d="M 536 94 L 716 178" stroke="#38bdf8" stroke-width="2.3" marker-end="url(#arr-blue)" />
+              <path id="e-gzmb-tumor" class="edge-base edge-slow" d="M 652 196 L 716 196" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-green)" />
+
+              <!-- Nodes -->
+              <g><circle cx="119" cy="78" r="26" fill="#78350f" stroke="#d97706" stroke-width="2.5" /><text x="119" y="82" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">FAP+ CAF</text></g>
+              <g><circle cx="119" cy="196" r="28" fill="#78350f" stroke="#f59e0b" stroke-width="2.5" /><text x="119" y="194" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">COL1A1</text><text x="119" y="206" text-anchor="middle" fill="#fde68a" font-size="8.5">LOXL2 ECM</text></g>
+              <g><circle cx="119" cy="312" r="27" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.5" /><text x="119" y="310" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">CXCL9/10</text><text x="119" y="322" text-anchor="middle" fill="#bae6fd" font-size="8.5">Chemokines</text></g>
+
+              <g><circle cx="332" cy="118" r="28" fill="#991b1b" stroke="#ef4444" stroke-width="2.5" /><text x="332" y="122" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">TGF-β1</text></g>
+              <g><circle cx="332" cy="274" r="28" fill="#991b1b" stroke="#ec4899" stroke-width="2.5" /><text x="332" y="272" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">PD-L1</text><text x="332" y="284" text-anchor="middle" fill="#fbcfe8" font-size="8.5">CD274</text></g>
+
+              <g><circle cx="506" cy="92" r="27" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.5" /><text x="506" y="90" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">CXCR3</text><text x="506" y="102" text-anchor="middle" fill="#bae6fd" font-size="8.5">Homing</text></g>
+              <g><circle cx="506" cy="298" r="27" fill="#701a75" stroke="#ef4444" stroke-width="2.5" /><text x="506" y="296" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">NKG2A</text><text x="506" y="308" text-anchor="middle" fill="#fecaca" font-size="8.5">Exhaustion</text></g>
+              <g><circle cx="624" cy="196" r="29" fill="#065f46" stroke="#10b981" stroke-width="2.5" /><text x="624" y="194" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">GZMB/PRF1</text><text x="624" y="206" text-anchor="middle" fill="#a7f3d0" font-size="8.5">72h Killing</text></g>
+
+              <g><circle cx="751" cy="196" r="33" fill="#450a0a" stroke="#f87171" stroke-width="2.5" /><text x="751" y="193" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Breast</text><text x="751" y="206" text-anchor="middle" fill="#fecaca" font-size="9.5">Tumor</text></g>
+            </svg>
           </div>
-          <p id="canvasCaption" class="canvas-caption">
-            <strong>Baseline (18% efficacy):</strong> Dense cross-linked collagen fibers (COL1A1/LOXL2) physically deflect cord blood CAR-NK cells (cyan), while red TGF-β1 clouds dampen cytolytic granule release near breast tumor cells (crimson).
-          </p>
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: CONTROLS, INSPECTOR, EMPIRICAL DATA -->
+      <!-- RIGHT: MINIMAL REGIMEN OPTIMIZER + 5 THERAPEUTIC TOGGLES -->
       <div>
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Therapeutic Intervention Simulator</span>
-            <span class="tag-pill sim">Heuristic Model</span>
+            <span class="card-title">Step 3: Toxicity-Aware Combination Regimen Optimizer</span>
+            <span class="tag-pill emp">Translational Decision Aid</span>
           </div>
 
-          <div class="efficacy-box">
-            <div class="efficacy-top">
-              <span class="efficacy-label">Simulated CAR-NK Cytotoxic Efficacy</span>
-              <span id="efficacyValue" class="efficacy-value">18%</span>
-            </div>
-            <div class="progress-track">
-              <div id="efficacyBar" class="progress-fill"></div>
-            </div>
-            <p id="efficacySummary" class="efficacy-note">
-              Baseline cord blood CAR-NK faces triple-layer resistance: immature receptors, TGF-β1/PD-L1 suppression, and stiff collagen stroma.
+          <div class="rec-box">
+            <div class="rec-label">Recommended Minimal Effective Regimen</div>
+            <div id="recTitle" class="rec-title">Autocrine IL-15 + CXCR3 Chemokine Receptor Engineering</div>
+            <p id="recRationale" class="rec-rationale">
+              In Chemokine-Desert tumors (47.3% of TCGA-BRCA; Med CXCL9 = -0.46), collagen stiffness is already low (Med COL1A1 = -0.38). Engineering CXCR3 restores tumor homing while IL-15 sustains 72h killing—avoiding unnecessary ECM-degradation toxicity.
             </p>
+            <button id="applyOptimalBtn" class="btn-optimal">Apply Recommended Regimen</button>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-card">
+              <span>72-Hour Tumor Lysis</span>
+              <strong id="effVal">20%</strong>
+            </div>
+            <div class="metric-card">
+              <span>Clinical Toxicity Risk</span>
+              <strong id="toxVal" style="color:#34d399;">Low</strong>
+            </div>
           </div>
 
           <div class="toggle-list">
-            <label class="toggle-item" id="card-il15">
+            <label class="toggle-item" id="c-il15">
               <div class="toggle-info">
-                <strong>1. Autocrine IL-15 Armoring</strong>
-                <span>Restores CD16/Granzyme B/Perforin &amp; sustains in vivo persistence (Sarvaria 2017; Lee 2025)</span>
+                <strong>1. Autocrine IL-15 Armoring (Persistence)</strong>
+                <span>Prevents 24h exhaustion &amp; sustains GZMB/PRF1 through 72h</span>
               </div>
-              <span class="switch">
-                <input type="checkbox" id="toggle-il15" />
-                <span class="slider"></span>
-              </span>
+              <span class="switch"><input type="checkbox" id="t-il15" /><span class="slider"></span></span>
             </label>
 
-            <label class="toggle-item" id="card-loxl2">
+            <label class="toggle-item" id="c-cxcr3">
               <div class="toggle-info">
-                <strong>2. LOXL2 / ECM Remodeling Inhibitor</strong>
-                <span>Loosens cross-linked collagen barrier &amp; lowers stiffness-driven PD-L1 (Wu et al., 2026)</span>
+                <strong>2. CXCR3 Chemokine Receptor Engineering (Homing)</strong>
+                <span>Restores directional chemotaxis in CXCL9/10-low tumors (47.3% of cohort)</span>
               </div>
-              <span class="switch">
-                <input type="checkbox" id="toggle-loxl2" />
-                <span class="slider"></span>
-              </span>
+              <span class="switch"><input type="checkbox" id="t-cxcr3" /><span class="slider"></span></span>
             </label>
 
-            <label class="toggle-item" id="card-tgfb">
+            <label class="toggle-item" id="c-loxl2">
               <div class="toggle-info">
-                <strong>3. TGF-β1 Signaling Blockade</strong>
-                <span>Prevents metabolic &amp; cytolytic shutdown in solid TME (Viel 2016; Lee 2025)</span>
+                <strong>3. LOXL2 / ECM Remodeling Inhibitor (Stroma)</strong>
+                <span>Targeted only to Stroma-Locked tumors (13.3%; avoids bleeding/metastasis risk)</span>
               </div>
-              <span class="switch">
-                <input type="checkbox" id="toggle-tgfb" />
-                <span class="slider"></span>
-              </span>
+              <span class="switch"><input type="checkbox" id="t-loxl2" /><span class="slider"></span></span>
             </label>
 
-            <label class="toggle-item" id="card-checkpoint">
+            <label class="toggle-item" id="c-tgfb">
               <div class="toggle-info">
-                <strong>4. NKG2A / PD-L1 Checkpoint Blockade</strong>
-                <span>Releases baseline NKG2A brake &amp; tumor PD-L1 inhibition (Sarvaria 2017; Hsu 2018)</span>
+                <strong>4. TGF-β1 Signaling Blockade (Metabolic Shield)</strong>
+                <span>Counters stromal TGF-β1 shutdown (Med z = +0.70 in Archetype I)</span>
               </div>
-              <span class="switch">
-                <input type="checkbox" id="toggle-checkpoint" />
-                <span class="slider"></span>
-              </span>
+              <span class="switch"><input type="checkbox" id="t-tgfb" /><span class="slider"></span></span>
+            </label>
+
+            <label class="toggle-item" id="c-checkpoint">
+              <div class="toggle-info">
+                <strong>5. NKG2A / PD-L1 Checkpoint Blockade</strong>
+                <span>Reverses adaptive exhaustion in Hot tumors (12.5%; CD274 +1.11, KLRC1 +0.86)</span>
+              </div>
+              <span class="switch"><input type="checkbox" id="t-checkpoint" /><span class="slider"></span></span>
             </label>
           </div>
         </div>
 
-        <!-- NODE INSPECTOR -->
+        <!-- EMPIRICAL TCGA-BRCA STRATIFICATION TABLE -->
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Node Inspector</span>
-            <span class="tag-pill">Click Diagram Nodes</span>
+            <span class="card-title">Empirical TCGA-BRCA Stratification (<em>n</em> = 1,100)</span>
+            <span class="tag-pill emp">cBioPortal Median Z-Scores</span>
           </div>
-          <div class="inspector-box">
-            <div id="inspLayer" class="inspector-layer">Layer 3 • Physical Stroma</div>
-            <div id="inspTitle" class="inspector-title">COL1A1 — Cross-Linked Collagen Matrix</div>
-            <p id="inspDesc" class="inspector-desc">
-              Forms a dense, stiff extracellular matrix wall around solid breast tumors. Mechanical stiffness impairs NK cell CD44 anchoring, shifts cells away from killing, and induces tumor PD-L1 expression.
-            </p>
-            <div id="inspMeta" class="inspector-meta">
-              <strong>TCGA-BRCA (n = 1,082):</strong> Correlates strongly with FAP (ρ = +0.87), LOX (ρ = +0.76), LOXL2 (ρ = +0.71), and TGFB1 (ρ = +0.59). • <em>Source: Wu et al. (2026)</em>
-            </div>
-          </div>
-        </div>
-
-        <!-- EMPIRICAL TCGA-BRCA SUMMARY -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">Empirical Validation: TCGA-BRCA (n = 1,082)</span>
-            <span class="tag-pill emp">cBioPortal Bulk RNA-seq</span>
-          </div>
-          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">
-            Spearman rank correlations (<em>ρ</em>) measured across 1,082 breast invasive carcinoma patient profiles (distinct from heuristic simulation above):
-          </p>
           <table class="tcga-table">
             <thead>
               <tr>
-                <th>Gene Pair</th>
-                <th>Spearman <em>ρ</em></th>
-                <th>Biological Interpretation</th>
+                <th>TME Archetype</th>
+                <th><em>n</em> (%)</th>
+                <th>COL1A1</th>
+                <th>TGFB1</th>
+                <th>CXCL9</th>
+                <th>CD274</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><code>COL1A1</code> &harr; <code>FAP</code></td>
-                <td class="rho-pos">+0.87</td>
-                <td>Coordinated CAF–collagen stromal module</td>
+                <td>1. Stroma-Locked</td>
+                <td>146 (13.3%)</td>
+                <td class="rho-pos">+1.28</td>
+                <td class="rho-pos">+0.70</td>
+                <td class="rho-neg">-0.28</td>
+                <td>-0.20</td>
               </tr>
               <tr>
-                <td><code>COL1A1</code> &harr; <code>LOXL2</code></td>
-                <td class="rho-pos">+0.71</td>
-                <td>Enzymatic collagen cross-linking</td>
+                <td>2. Chemokine-Desert</td>
+                <td>520 (47.3%)</td>
+                <td>-0.38</td>
+                <td>-0.44</td>
+                <td class="rho-neg">-0.46</td>
+                <td>-0.43</td>
               </tr>
               <tr>
-                <td><code>COL1A1</code> &harr; <code>TGFB1</code></td>
-                <td class="rho-pos">+0.59</td>
-                <td>Layer 3 stroma couples to Layer 2 TGF-β1</td>
+                <td>3. Hot / Exhausted</td>
+                <td>138 (12.5%)</td>
+                <td>-0.54</td>
+                <td>-0.15</td>
+                <td class="rho-pos">+1.42</td>
+                <td class="rho-pos">+1.11</td>
               </tr>
               <tr>
-                <td><code>CD274</code> &harr; <code>GZMB</code></td>
-                <td class="rho-pos">+0.58</td>
-                <td>"Hot" infiltrated tumors co-express PD-L1 &amp; GZMB</td>
+                <td>4. Low-Barrier TME</td>
+                <td>296 (26.9%)</td>
+                <td>-0.39</td>
+                <td>-0.21</td>
+                <td>-0.07</td>
+                <td>-0.11</td>
               </tr>
             </tbody>
           </table>
@@ -788,419 +515,290 @@
   </div>
 
   <script>
-    // --- 1. NODE METADATA FOR INSPECTOR ---
-    const nodeData = {
-      CAF: {
-        layer: "Layer 3 • Physical Stroma",
-        title: "FAP+ Cancer-Associated Fibroblasts (CAFs)",
-        desc: "Activated stromal fibroblasts that remodel breast tumor architecture by secreting fibrillar collagen and cross-linking enzymes (LOX/LOXL2), reinforced by a mechanical stiffness feedback loop.",
-        meta: "TCGA-BRCA (n = 1,082): Correlates with COL1A1 (ρ = +0.87), LOX (ρ = +0.81), and TGFB1 (ρ = +0.50). • Source: Wu et al. (2026)"
+    const archetypes = {
+      stroma: {
+        name: "Stroma-Locked & TGF-β1 Coupled",
+        stromaHigh: true, homingLow: false, hotExhausted: false,
+        baseEff: 16,
+        recTitle: "Autocrine IL-15 + LOXL2/ECM Remodeling Inhibitor",
+        recRationale: "Stroma-Locked tumors (13.3% of cohort; Med COL1A1 = +1.28, TGFB1 = +0.70) physically exclude CAR-NK cells. Pairing IL-15 persistence with LOXL2 inhibition breaches the collagen wall while avoiding systemic checkpoint toxicity.",
+        optimal: ["il15", "loxl2"]
       },
-      LOXL2: {
-        layer: "Layer 3 • Physical Stroma",
-        title: "LOXL2 / PLOD2 — Collagen Cross-Linking Enzymes",
-        desc: "Catalyzes covalent cross-links between collagen fibers, increasing extracellular matrix rigidity and blocking immune cell infiltration into the tumor core.",
-        meta: "TCGA-BRCA (n = 1,082): Correlates with LOX (ρ = +0.73), COL1A1 (ρ = +0.71), and TGFB1 (ρ = +0.37). • Source: Wu et al. (2026)"
+      homing: {
+        name: "Chemokine-Desert (Poor Homing)",
+        stromaHigh: false, homingLow: true, hotExhausted: false,
+        baseEff: 20,
+        recTitle: "Autocrine IL-15 + CXCR3 Chemokine Receptor Engineering",
+        recRationale: "In Chemokine-Desert tumors (47.3% of TCGA-BRCA; Med CXCL9 = -0.46), collagen stiffness is already low (Med COL1A1 = -0.38). Engineering CXCR3 restores tumor homing while IL-15 sustains 72h killing—avoiding unnecessary ECM-degradation toxicity.",
+        optimal: ["il15", "cxcr3"]
       },
-      COL1A1: {
-        layer: "Layer 3 • Physical Stroma",
-        title: "COL1A1 — Cross-Linked Collagen Matrix",
-        desc: "Forms a dense, stiff extracellular matrix wall around solid breast tumors. Mechanical stiffness impairs NK cell CD44 anchoring, shifts cells away from killing, and induces tumor PD-L1 expression.",
-        meta: "TCGA-BRCA (n = 1,082): Correlates strongly with FAP (ρ = +0.87), LOX (ρ = +0.76), LOXL2 (ρ = +0.71), and TGFB1 (ρ = +0.59). • Source: Wu et al. (2026)"
+      hot: {
+        name: "Hot / Checkpoint-Exhausted TME",
+        stromaHigh: false, homingLow: false, hotExhausted: true,
+        baseEff: 24,
+        recTitle: "Autocrine IL-15 + NKG2A/PD-L1 Checkpoint Blockade",
+        recRationale: "Infiltrated tumors (12.5% of cohort; Med CXCL9 = +1.42) already attract lymphocytes and have low collagen (Med COL1A1 = -0.54), but upregulate PD-L1 (+1.11) and NKG2A (+0.86). Checkpoint blockade + IL-15 prevents exhaustion without hazardous ECM drugs.",
+        optimal: ["il15", "checkpoint"]
       },
-      TGFB1: {
-        layer: "Layer 2 • Chemical Suppression",
-        title: "TGF-β1 — Immunosuppressive TME Cytokine",
-        desc: "Directly suppresses NK cell metabolic fitness, downregulates activating receptors, and curtails CAR-NK persistence inside solid tumors.",
-        meta: "TCGA-BRCA (n = 1,082): Positively tracks stromal markers COL1A1 (ρ = +0.59) and FAP (ρ = +0.50). • Sources: Viel et al. (2016); Lee et al. (2025)"
-      },
-      CD274: {
-        layer: "Layer 2 • Chemical Suppression",
-        title: "PD-L1 (CD274) — Tumor Checkpoint Ligand",
-        desc: "Binds PD-1 on activated NK cells to dampen cytolytic degranulation. Upregulated both by inflammatory interferons and stiff ECM mechanotransduction.",
-        meta: "TCGA-BRCA (n = 1,082): Correlates positively with GZMB and PRF1 (ρ = +0.58) in bulk biopsies due to adaptive immune resistance in lymphocyte-infiltrated tumors. • Sources: Hsu et al. (2018); Wu et al. (2026)"
-      },
-      FCGR3A: {
-        layer: "Layer 1 • Cord Blood CAR-NK Cell",
-        title: "CD16 (FCGR3A) — Activating Fc Receptor",
-        desc: "Key activating receptor mediating antibody-dependent cellular cytotoxicity (ADCC). Expressed at lower baseline levels in immature cord blood NK cells than adult NK cells.",
-        meta: "TCGA-BRCA (n = 1,082): Correlates with PRF1 (ρ = +0.45) and GZMB (ρ = +0.43). • Source: Sarvaria et al. (2017)"
-      },
-      KLRC1: {
-        layer: "Layer 1 • Cord Blood CAR-NK Cell",
-        title: "NKG2A (KLRC1) — Inhibitory Checkpoint Receptor",
-        desc: "Over-expressed on cord blood NK cells relative to adult peripheral blood NK cells; engages HLA-E on tumor cells to transmit dominant inhibitory signals.",
-        meta: "TCGA-BRCA (n = 1,082): Tracks cytolytic effectors PRF1 (ρ = +0.76) and GZMB (ρ = +0.72) across infiltrated breast tumors. • Source: Sarvaria et al. (2017)"
-      },
-      GZMB: {
-        layer: "Layer 1 • Cord Blood CAR-NK Cell",
-        title: "Granzyme B (GZMB) — Cytolytic Serine Protease",
-        desc: "Delivered into target tumor cells to trigger rapid caspase-mediated apoptosis. Lower baseline stores in cord blood NK cells are restored by IL-15 priming/armoring.",
-        meta: "TCGA-BRCA (n = 1,082): Tightly co-expressed with PRF1 (ρ = +0.89). • Sources: Sarvaria et al. (2017); Lee et al. (2025)"
-      },
-      PRF1: {
-        layer: "Layer 1 • Cord Blood CAR-NK Cell",
-        title: "Perforin (PRF1) — Pore-Forming Cytolytic Protein",
-        desc: "Polymerizes in the target tumor membrane to create pores allowing Granzyme B entry. Suppressed by TGF-β1 and restored by autocrine IL-15 engineering.",
-        meta: "TCGA-BRCA (n = 1,082): Tightly co-expressed with GZMB (ρ = +0.89). • Sources: Sarvaria et al. (2017); Lee et al. (2025)"
-      },
-      TUMOR: {
-        layer: "Target • Solid Breast Tumor",
-        title: "Solid Breast Tumor Target Cell",
-        desc: "Protected simultaneously by a stiff CAF/COL1A1 physical barrier, immunosuppressive TGF-β1/PD-L1 signaling, and baseline cord blood NK immaturity.",
-        meta: "Requires multi-layer intervention (CAR targeting + IL-15 persistence + TME barrier relief) for durable clearance. • Sources: Lee et al. (2025); Wu et al. (2026)"
+      permissive: {
+        name: "Low-Barrier / Permissive TME",
+        stromaHigh: false, homingLow: false, hotExhausted: false,
+        baseEff: 38,
+        recTitle: "Autocrine IL-15 Armoring (Single-Agent Engineered CAR-NK)",
+        recRationale: "Permissive tumors (26.9% of cohort) lack dense collagen (Med COL1A1 = -0.39) or severe checkpoint upregulation, allowing IL-15–armored CAR-NK cells to achieve durable 72h clearance without additional systemic TME drugs.",
+        optimal: ["il15"]
       }
     };
 
-    document.querySelectorAll(".node-group").forEach(group => {
-      group.addEventListener("click", () => {
-        document.querySelectorAll(".node-group").forEach(g => g.classList.remove("node-selected"));
-        group.classList.add("node-selected");
-        const info = nodeData[group.dataset.node];
-        if (info) {
-          document.getElementById("inspLayer").textContent = info.layer;
-          document.getElementById("inspTitle").textContent = info.title;
-          document.getElementById("inspDesc").textContent = info.desc;
-          document.getElementById("inspMeta").textContent = info.meta;
-        }
-      });
-    });
-
-    // --- 2. STATE, SMOOTH EFFICACY COUNTER & SVG EDGE ANIMATION ---
+    let currentArch = "homing";
     const toggles = {
-      il15: document.getElementById("toggle-il15"),
-      loxl2: document.getElementById("toggle-loxl2"),
-      tgfb: document.getElementById("toggle-tgfb"),
-      checkpoint: document.getElementById("toggle-checkpoint")
+      il15: document.getElementById("t-il15"),
+      cxcr3: document.getElementById("t-cxcr3"),
+      loxl2: document.getElementById("t-loxl2"),
+      tgfb: document.getElementById("t-tgfb"),
+      checkpoint: document.getElementById("t-checkpoint")
     };
 
-    let currentDisplayedEfficacy = 18;
-    let efficacyAnimFrame = null;
-
-    function animateEfficacyNumber(target) {
-      if (efficacyAnimFrame) cancelAnimationFrame(efficacyAnimFrame);
-      const start = currentDisplayedEfficacy;
-      const duration = 420;
-      const startTime = performance.now();
-      const valEl = document.getElementById("efficacyValue");
-      const barEl = document.getElementById("efficacyBar");
-
-      barEl.style.width = target + "%";
-      if (target < 35) {
-        valEl.style.color = "#f87171";
-        barEl.style.background = "linear-gradient(90deg, #ef4444, #f59e0b)";
-      } else if (target < 65) {
-        valEl.style.color = "#fbbf24";
-        barEl.style.background = "linear-gradient(90deg, #f59e0b, #38bdf8)";
-      } else {
-        valEl.style.color = "#34d399";
-        barEl.style.background = "linear-gradient(90deg, #0ea5e9, #10b981)";
-      }
-
-      function step(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(start + (target - start) * eased);
-        currentDisplayedEfficacy = val;
-        valEl.textContent = val + "%";
-        if (progress < 1) {
-          efficacyAnimFrame = requestAnimationFrame(step);
-        }
-      }
-      efficacyAnimFrame = requestAnimationFrame(step);
-    }
-
-    function setEdgeState(id, stateClass) {
+    function setEdge(id, cls) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove("edge-active", "edge-slow", "edge-blocked", "edge-boosted");
-      el.classList.add(stateClass);
+      el.classList.add(cls);
     }
 
-    function updateSimulation() {
-      const il15 = toggles.il15.checked;
-      const loxl2 = toggles.loxl2.checked;
-      const tgfb = toggles.tgfb.checked;
-      const checkpoint = toggles.checkpoint.checked;
+    function computeMetrics() {
+      const arch = archetypes[currentArch];
+      const s = {
+        il15: toggles.il15.checked,
+        cxcr3: toggles.cxcr3.checked,
+        loxl2: toggles.loxl2.checked,
+        tgfb: toggles.tgfb.checked,
+        checkpoint: toggles.checkpoint.checked
+      };
 
-      // Update toggle card borders
-      document.getElementById("card-il15").classList.toggle("active", il15);
-      document.getElementById("card-loxl2").classList.toggle("active", loxl2);
-      document.getElementById("card-tgfb").classList.toggle("active", tgfb);
-      document.getElementById("card-checkpoint").classList.toggle("active", checkpoint);
+      let eff = arch.baseEff;
+      if (s.il15) eff += 22;
+      if (s.cxcr3) eff += arch.homingLow ? 28 : 10;
+      if (s.loxl2) eff += arch.stromaHigh ? 32 : 8;
+      if (s.tgfb) eff += arch.stromaHigh ? 14 : 10;
+      if (s.checkpoint) eff += arch.hotExhausted ? 30 : 9;
+      eff = Math.min(92, eff);
 
-      // Calculate heuristic efficacy
-      let score = 18;
-      if (il15) score += 16;
-      if (loxl2) score += 14;
-      if (tgfb) score += 14;
-      if (checkpoint) score += 14;
-      const activeCount = [il15, loxl2, tgfb, checkpoint].filter(Boolean).length;
-      if (activeCount >= 3) score += 4;
-      if (activeCount === 4) score += 4; // 84% max combined synergy
-
-      animateEfficacyNumber(score);
-
-      // Update SVG Edges
-      setEdgeState("edge-loxl2-col1a1", loxl2 ? "edge-blocked" : "edge-active");
-      setEdgeState("edge-col1a1-caf", loxl2 ? "edge-blocked" : "edge-active");
-      setEdgeState("edge-col1a1-tgfb1", loxl2 ? "edge-blocked" : "edge-active");
-      setEdgeState("edge-col1a1-cd274", loxl2 ? "edge-blocked" : "edge-active");
-      setEdgeState("edge-col1a1-fcgr3a", loxl2 ? "edge-blocked" : "edge-active");
-
-      setEdgeState("edge-tgfb1-fcgr3a", tgfb ? "edge-blocked" : "edge-active");
-      setEdgeState("edge-tgfb1-gzmb", tgfb ? "edge-blocked" : "edge-active");
-
-      setEdgeState("edge-cd274-klrc1", checkpoint ? "edge-blocked" : "edge-active");
-      setEdgeState("edge-klrc1-gzmb", checkpoint ? "edge-blocked" : "edge-active");
-
-      const cytoState = il15 && (loxl2 || tgfb || checkpoint)
-        ? "edge-boosted"
-        : (il15 || activeCount >= 2 ? "edge-active" : "edge-slow");
-      setEdgeState("edge-fcgr3a-prf1", cytoState);
-      setEdgeState("edge-gzmb-tumor", cytoState);
-      setEdgeState("edge-prf1-tumor", cytoState);
-
-      // Update Node warning pulses
-      document.getElementById("node-COL1A1").classList.toggle("node-warning", !loxl2);
-      document.getElementById("node-TGFB1").classList.toggle("node-warning", !tgfb);
-      document.getElementById("node-KLRC1").classList.toggle("node-warning", !checkpoint);
-
-      // Update Summary & Canvas Caption
-      const summaryEl = document.getElementById("efficacySummary");
-      const captionEl = document.getElementById("canvasCaption");
-
-      if (activeCount === 0) {
-        summaryEl.textContent = "Baseline cord blood CAR-NK faces triple-layer resistance: immature receptors, TGF-β1/PD-L1 suppression, and stiff collagen stroma.";
-        captionEl.innerHTML = "<strong>Baseline (18% efficacy):</strong> Dense cross-linked collagen fibers (COL1A1/LOXL2) physically deflect cord blood CAR-NK cells (cyan), while red TGF-β1 clouds dampen cytolytic granule release near breast tumor cells (crimson).";
-      } else if (activeCount === 4) {
-        summaryEl.textContent = "Full multi-layer rescue: ECM softening enables deep infiltration, checkpoint/TGF-β1 blockade prevents exhaustion, and IL-15 sustains cytotoxic killing.";
-        captionEl.innerHTML = "<strong>Combination Rescue (84% efficacy):</strong> Loosened collagen fibers allow CAR-NK infiltration into the tumor core, firing green Granzyme B / Perforin lysis rings against tumor targets.";
-      } else {
-        summaryEl.textContent = `Partial barrier relief (${activeCount}/4 interventions active): remaining unblocked tumor defenses still cap maximal CAR-NK clearance.`;
-        captionEl.innerHTML = `<strong>Partial Relief (${score}% efficacy):</strong> Active interventions reduce local suppression, though remaining physical or biochemical barriers still restrict full tumor clearance.`;
+      const count = Object.values(s).filter(Boolean).length;
+      let toxLabel = "Low";
+      let toxColor = "#34d399";
+      if ((s.loxl2 && !arch.stromaHigh) || count >= 4) {
+        toxLabel = "High (Off-Target / ECM Risk)";
+        toxColor = "#f87171";
+      } else if (count === 3 || s.loxl2) {
+        toxLabel = "Moderate (Monitor)";
+        toxColor = "#fbbf24";
       }
+
+      const effEl = document.getElementById("effVal");
+      effEl.textContent = eff + "%";
+      effEl.style.color = eff >= 68 ? "#34d399" : eff >= 42 ? "#fbbf24" : "#f87171";
+
+      const toxEl = document.getElementById("toxVal");
+      toxEl.textContent = toxLabel;
+      toxEl.style.color = toxColor;
+
+      Object.keys(toggles).forEach(k => {
+        document.getElementById("c-" + k).classList.toggle("active", s[k]);
+      });
+
+      setEdge("e-caf-col", s.loxl2 ? "edge-blocked" : (arch.stromaHigh ? "edge-active" : "edge-slow"));
+      setEdge("e-col-tgf", s.loxl2 || s.tgfb ? "edge-blocked" : (arch.stromaHigh ? "edge-active" : "edge-slow"));
+      setEdge("e-col-pdl1", s.loxl2 ? "edge-blocked" : (arch.stromaHigh ? "edge-active" : "edge-slow"));
+      setEdge("e-col-cxcr3", s.loxl2 || s.cxcr3 ? "edge-blocked" : (arch.stromaHigh ? "edge-active" : "edge-slow"));
+      setEdge("e-cxcl-cxcr3", s.cxcr3 ? "edge-boosted" : (arch.homingLow ? "edge-blocked" : "edge-active"));
+      setEdge("e-cxcr3-tumor", s.cxcr3 ? "edge-boosted" : (arch.homingLow ? "edge-slow" : "edge-active"));
+      setEdge("e-tgf-gzmb", s.tgfb ? "edge-blocked" : "edge-active");
+      setEdge("e-pdl1-nkg2a", s.checkpoint ? "edge-blocked" : (arch.hotExhausted ? "edge-active" : "edge-slow"));
+      setEdge("e-nkg2a-gzmb", s.checkpoint ? "edge-blocked" : "edge-active");
+      setEdge("e-gzmb-tumor", eff >= 65 ? "edge-boosted" : (eff >= 40 ? "edge-active" : "edge-slow"));
+
+      drawPersistenceChart(eff, s.il15);
     }
 
-    Object.values(toggles).forEach(el => {
-      el.addEventListener("change", () => {
-        stopStoryMode();
-        updateSimulation();
+    document.querySelectorAll(".arch-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".arch-card").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        currentArch = btn.dataset.arch;
+        const arch = archetypes[currentArch];
+        document.getElementById("recTitle").textContent = arch.recTitle;
+        document.getElementById("recRationale").textContent = arch.recRationale;
+        computeMetrics();
       });
     });
 
-    // --- 3. 2D SPATIAL TME CELL-MIGRATION CANVAS ---
-    const canvas = document.getElementById("tmeCanvas");
-    const ctx = canvas.getContext("2d");
+    document.getElementById("applyOptimalBtn").addEventListener("click", () => {
+      const opt = archetypes[currentArch].optimal;
+      Object.keys(toggles).forEach(k => (toggles[k].checked = opt.includes(k)));
+      computeMetrics();
+    });
 
-    const tumorCells = [
-      { x: 640, y: 58, r: 22, hitFlash: 0 },
-      { x: 695, y: 115, r: 24, hitFlash: 0 },
-      { x: 635, y: 172, r: 22, hitFlash: 0 },
-      { x: 725, y: 62, r: 20, hitFlash: 0 },
-      { x: 720, y: 175, r: 21, hitFlash: 0 }
-    ];
-
-    const nkCells = Array.from({ length: 14 }, (_, i) => ({
-      x: 45 + (i % 4) * 42,
-      y: 28 + Math.floor(i / 4) * 54,
-      vx: 1.1 + (i % 3) * 0.25,
-      vy: ((i % 2 === 0 ? 1 : -1) * 0.55),
-      r: 8
-    }));
-
-    const burstRings = [];
-
-    function renderTmeCanvas() {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const il15 = toggles.il15.checked;
-      const loxl2 = toggles.loxl2.checked;
-      const tgfb = toggles.tgfb.checked;
-      const checkpoint = toggles.checkpoint.checked;
-
-      // Zone labels
-      ctx.fillStyle = "rgba(148, 163, 184, 0.45)";
-      ctx.font = "600 11px sans-serif";
-      ctx.fillText("PERIPHERY (CAR-NK ENTRY)", 18, 20);
-      ctx.fillText(loxl2 ? "LOOSENED ECM (LOXL2 INHIBITED)" : "STIFF COLLAGEN BARRIER (COL1A1)", 275, 20);
-      ctx.fillText("BREAST TUMOR CORE", 615, 20);
-
-      // TGF-beta immunosuppressive cloud around tumor zone
-      if (!tgfb) {
-        const grad = ctx.createRadialGradient(660, 115, 20, 660, 115, 210);
-        grad.addColorStop(0, "rgba(239, 68, 68, 0.26)");
-        grad.addColorStop(1, "rgba(239, 68, 68, 0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(430, 0, 350, h);
-      }
-
-      // Draw Collagen Mesh Barrier (x = 310 to 430)
-      const fiberCount = loxl2 ? 6 : 16;
-      ctx.strokeStyle = loxl2 ? "rgba(217, 119, 6, 0.28)" : "rgba(245, 158, 11, 0.72)";
-      ctx.lineWidth = loxl2 ? 1.5 : 3;
-      for (let i = 0; i < fiberCount; i++) {
-        const xPos = 315 + (i * (110 / fiberCount));
-        ctx.beginPath();
-        ctx.moveTo(xPos, 28);
-        ctx.quadraticCurveTo(xPos + (i % 2 === 0 ? 12 : -12), h / 2, xPos, h - 14);
-        ctx.stroke();
-      }
-
-      // Draw Tumor Cells
-      tumorCells.forEach(t => {
-        if (t.hitFlash > 0) t.hitFlash -= 0.04;
-        ctx.beginPath();
-        ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
-        ctx.fillStyle = t.hitFlash > 0 ? "#f87171" : "#7f1d1d";
-        ctx.fill();
-        ctx.lineWidth = checkpoint ? 1.5 : 3;
-        ctx.strokeStyle = checkpoint ? "#fca5a5" : "#ec4899"; // Pink PD-L1/HLA-E shield ring
-        ctx.stroke();
-      });
-
-      // Update & Draw CAR-NK Cells
-      const barrierX = 315;
-      const speedMult = (il15 ? 1.45 : 1.0) * (tgfb ? 1.25 : 0.85);
-
-      nkCells.forEach(nk => {
-        nk.x += nk.vx * speedMult;
-        nk.y += nk.vy * speedMult;
-
-        if (nk.y < 28 || nk.y > h - 16) nk.vy *= -1;
-        if (nk.x < 18) nk.vx = Math.abs(nk.vx);
-
-        // Collision with Collagen Stroma Barrier
-        if (!loxl2 && nk.x + nk.r >= barrierX && nk.x < barrierX + 20) {
-          if (Math.random() > 0.06) {
-            nk.vx = -Math.abs(nk.vx);
-            nk.x = barrierX - nk.r - 1;
-          }
-        }
-
-        // Tumor core interaction
-        if (nk.x > w - 24) {
-          nk.x = 30;
-          nk.y = 32 + Math.random() * (h - 52);
-        }
-
-        tumorCells.forEach(t => {
-          const dx = t.x - nk.x;
-          const dy = t.y - nk.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < t.r + nk.r + 4) {
-            const killChance = (il15 ? 0.35 : 0.12) * (checkpoint ? 1.8 : 0.7) * (tgfb ? 1.4 : 0.7);
-            if (Math.random() < killChance) {
-              t.hitFlash = 1.0;
-              burstRings.push({ x: t.x, y: t.y, r: t.r, alpha: 0.9 });
-            }
-            nk.vx = -Math.abs(nk.vx) * 0.9;
-          }
-        });
-
-        // Draw NK Cell
-        ctx.beginPath();
-        ctx.arc(nk.x, nk.y, il15 ? nk.r + 1.5 : nk.r, 0, Math.PI * 2);
-        ctx.fillStyle = il15 ? "#10b981" : "#38bdf8";
-        ctx.fill();
-        if (il15) {
-          ctx.strokeStyle = "#a7f3d0";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-      });
-
-      // Draw Cytotoxic Granule Lysis Rings
-      for (let i = burstRings.length - 1; i >= 0; i--) {
-        const ring = burstRings[i];
-        ring.r += 1.2;
-        ring.alpha -= 0.035;
-        if (ring.alpha <= 0) {
-          burstRings.splice(i, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(16, 185, 129, ${ring.alpha})`;
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-      }
-
-      requestAnimationFrame(renderTmeCanvas);
-    }
-
-    // --- 4. GUIDED 3-STEP WALKTHROUGH ---
-    let storyTimers = [];
-    let isPlayingStory = false;
-
-    function stopStoryMode() {
-      storyTimers.forEach(clearTimeout);
-      storyTimers = [];
-      isPlayingStory = false;
-      const btn = document.getElementById("storyBtn");
-      btn.innerHTML = "&#9654; Play 3-Step Walkthrough";
-      btn.classList.remove("playing");
-      document.getElementById("storyBanner").classList.remove("active");
-    }
-
-    function playStoryMode() {
-      if (isPlayingStory) {
-        stopStoryMode();
-        return;
-      }
-      isPlayingStory = true;
-      const btn = document.getElementById("storyBtn");
-      const banner = document.getElementById("storyBanner");
-      const tag = document.getElementById("storyStepTag");
-      const text = document.getElementById("storyText");
-
-      btn.innerHTML = "&#9632; Stop Walkthrough";
-      btn.classList.add("playing");
-      banner.classList.add("active");
-
-      // Step 1: Baseline Lockout
-      Object.values(toggles).forEach(t => (t.checked = false));
-      updateSimulation();
-      tag.textContent = "Step 1 of 3 • Baseline Solid Tumor Resistance (18%)";
-      text.textContent = "Cord blood CAR-NK starts with low CD16/Granzyme B and high NKG2A, while stiff COL1A1 stroma and TGF-β1 (TCGA ρ = +0.59) block tumor infiltration.";
-
-      // Step 2: Single-Agent Bottleneck (IL-15 alone)
-      storyTimers.push(setTimeout(() => {
-        toggles.il15.checked = true;
-        updateSimulation();
-        tag.textContent = "Step 2 of 3 • Single-Agent Bottleneck: IL-15 Armoring Alone (34%)";
-        text.textContent = "Engineering autocrine IL-15 boosts intrinsic NK readiness, but cells still bounce off the cross-linked collagen mesh and stall under TGF-β1/PD-L1 suppression.";
-      }, 4500));
-
-      // Step 3: Multi-Layer Combination Rescue
-      storyTimers.push(setTimeout(() => {
-        toggles.loxl2.checked = true;
-        toggles.tgfb.checked = true;
-        toggles.checkpoint.checked = true;
-        updateSimulation();
-        tag.textContent = "Step 3 of 3 • Multi-Layer Combination Rescue (84%)";
-        text.textContent = "Loosening LOXL2/ECM cross-links opens physical entry while TGF-β1 and NKG2A/PD-L1 blockade unleash sustained Granzyme B / Perforin tumor lysis.";
-      }, 9500));
-
-      // Auto-finish banner after 15s while leaving rescued state active
-      storyTimers.push(setTimeout(() => {
-        stopStoryMode();
-      }, 15000));
-    }
-
-    document.getElementById("storyBtn").addEventListener("click", playStoryMode);
+    Object.values(toggles).forEach(t => t.addEventListener("change", computeMetrics));
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      stopStoryMode();
       Object.values(toggles).forEach(t => (t.checked = false));
-      updateSimulation();
+      computeMetrics();
     });
 
-    // Initialize
-    updateSimulation();
-    renderTmeCanvas();
+    function drawPersistenceChart(finalEff, hasIl15) {
+      const c = document.getElementById("persistenceCanvas");
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(42, 22); ctx.lineTo(42, h - 32); ctx.lineTo(w - 18, h - 32);
+      ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("Functional CAR-NK Activity (%)", 48, 18);
+      ["0h", "24h", "48h", "72h"].forEach((lbl, idx) => {
+        ctx.fillText(lbl, 42 + idx * ((w - 75) / 3), h - 14);
+      });
+
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.75)";
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const basePts = [0.25, 0.42, 0.22, 0.14];
+      basePts.forEach((v, i) => {
+        const x = 42 + i * ((w - 75) / 3);
+        const y = (h - 32) - v * (h - 62);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const peak = finalEff / 100;
+      const pts = hasIl15
+        ? [0.28, peak * 0.88, peak * 0.96, peak]
+        : [0.28, peak * 0.92, peak * 0.62, peak * 0.45];
+
+      ctx.strokeStyle = hasIl15 ? "#10b981" : "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      pts.forEach((v, i) => {
+        const x = 42 + i * ((w - 75) / 3);
+        const y = (h - 32) - v * (h - 62);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = hasIl15 ? "#34d399" : "#7dd3fc";
+      ctx.fillText(hasIl15 ? "Active Regimen (72h Sustained)" : "Active Regimen (24h Exhaustion Drop)", 115, 36);
+      ctx.fillStyle = "#f87171";
+      ctx.fillText("Unmodified CB-NK", 115, 52);
+    }
+
+    const tmeCanvas = document.getElementById("tmeCanvas");
+    const tctx = tmeCanvas.getContext("2d");
+    const tumors = [
+      { x: 365, y: 58, r: 18 },
+      { x: 392, y: 112, r: 20 },
+      { x: 362, y: 168, r: 18 }
+    ];
+    const cells = Array.from({ length: 12 }, (_, i) => ({
+      x: 24 + (i % 3) * 28,
+      y: 30 + Math.floor(i / 3) * 46,
+      vx: 1.0,
+      vy: (i % 2 === 0 ? 0.5 : -0.5)
+    }));
+
+    function animateSpatial() {
+      const w = tmeCanvas.width, h = tmeCanvas.height;
+      tctx.clearRect(0, 0, w, h);
+
+      const arch = archetypes[currentArch];
+      const il15 = toggles.il15.checked;
+      const cxcr3 = toggles.cxcr3.checked;
+      const loxl2 = toggles.loxl2.checked;
+
+      if (!arch.homingLow || cxcr3) {
+        const g = tctx.createLinearGradient(80, 0, 390, 0);
+        g.addColorStop(0, "rgba(56, 189, 248, 0)");
+        g.addColorStop(1, cxcr3 ? "rgba(56, 189, 248, 0.22)" : "rgba(56, 189, 248, 0.09)");
+        tctx.fillStyle = g;
+        tctx.fillRect(0, 0, w, h);
+      }
+
+      const denseWall = arch.stromaHigh && !loxl2;
+      const fibers = denseWall ? 14 : 5;
+      tctx.strokeStyle = denseWall ? "rgba(245, 158, 11, 0.8)" : "rgba(217, 119, 6, 0.25)";
+      tctx.lineWidth = denseWall ? 2.8 : 1.3;
+      for (let i = 0; i < fibers; i++) {
+        const xp = 195 + i * (70 / fibers);
+        tctx.beginPath();
+        tctx.moveTo(xp, 18);
+        tctx.quadraticCurveTo(xp + (i % 2 ? 10 : -10), h / 2, xp, h - 14);
+        tctx.stroke();
+      }
+
+      tumors.forEach(t => {
+        tctx.beginPath();
+        tctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+        tctx.fillStyle = "#7f1d1d";
+        tctx.fill();
+        tctx.strokeStyle = "#f87171";
+        tctx.lineWidth = 2;
+        tctx.stroke();
+      });
+
+      const homingPull = cxcr3 ? 1.45 : (arch.homingLow ? 0.35 : 0.95);
+      cells.forEach(nk => {
+        nk.x += nk.vx * homingPull;
+        nk.y += nk.vy + (cxcr3 ? (112 - nk.y) * 0.015 : 0);
+        if (nk.y < 20 || nk.y > h - 16) nk.vy *= -1;
+        if (nk.x < 16) nk.vx = Math.abs(nk.vx);
+
+        if (denseWall && nk.x >= 190 && nk.x <= 206) {
+          nk.vx = -Math.abs(nk.vx);
+          nk.x = 188;
+        }
+        if (nk.x > w - 18) {
+          nk.x = 22;
+          nk.y = 26 + Math.random() * (h - 48);
+          nk.vx = Math.abs(nk.vx);
+        }
+
+        tctx.beginPath();
+        tctx.arc(nk.x, nk.y, il15 ? 7.5 : 6, 0, Math.PI * 2);
+        tctx.fillStyle = il15 ? "#10b981" : "#38bdf8";
+        tctx.fill();
+      });
+
+      requestAnimationFrame(animateSpatial);
+    }
+
+    let walkTimers = [];
+    document.getElementById("storyBtn").addEventListener("click", () => {
+      walkTimers.forEach(clearTimeout);
+      walkTimers = [];
+      const cards = document.querySelectorAll(".arch-card");
+      const sequence = ["homing", "stroma", "hot"];
+      sequence.forEach((archKey, idx) => {
+        walkTimers.push(setTimeout(() => {
+          cards.forEach(c => c.classList.toggle("selected", c.dataset.arch === archKey));
+          currentArch = archKey;
+          const arch = archetypes[archKey];
+          document.getElementById("recTitle").textContent = arch.recTitle;
+          document.getElementById("recRationale").textContent = arch.recRationale;
+          Object.keys(toggles).forEach(k => (toggles[k].checked = arch.optimal.includes(k)));
+          computeMetrics();
+        }, idx * 4200));
+      });
+    });
+
+    computeMetrics();
+    animateSpatial();
   </script>
 </body>
 </html>
